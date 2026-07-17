@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Intermediate III: Lesson 3.1 to 3.2 Rhythm in Detail</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS — MUSIC in-lesson palette: green + purple ===== */
+    .optima-widget { background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 12px; color: #5A3E8C; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 18px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 16px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D6C8EE; border-radius: 8px; padding: 9px 16px; font-size: 15px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F1ECF9; border-color: #6B4E9E; }
+    .widget-options button.selected { background: #6B4E9E; color: #FFFFFF; border-color: #6B4E9E; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #2E9E6B; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #6B4E9E; color: #6B4E9E; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #F1ECF9; }
+
+    /* ===== Video embed (responsive 16:9) ===== */
+    .mi-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 12px 0 4px 0; border: 2px solid #6B4E9E; }
+    .mi-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .mi-video-credit { font-size: 12px; color: #888; font-style: italic; margin: 0 0 14px 2px; }
+
+    /* ===== Note-value visual (CSS-drawn notes) ===== */
+    .mi-notes { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+    .mi-note-card { flex: 1 1 150px; min-width: 150px; background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 4px solid #6B4E9E; border-radius: 10px; padding: 14px 16px; text-align: center; }
+    .mi-note-art { height: 66px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 8px; }
+    .mi-note-glyph { position: relative; width: 44px; height: 62px; display: inline-block; }
+    .mi-head { position: absolute; left: 6px; bottom: 4px; width: 28px; height: 20px; border-radius: 50%; transform: rotate(-22deg); }
+    .mi-head.filled { background: #4A2F7A; }
+    .mi-head.open { background: #FFFFFF; border: 3px solid #4A2F7A; box-sizing: border-box; }
+    .mi-stem { position: absolute; bottom: 12px; left: 31px; width: 3px; height: 46px; background: #4A2F7A; }
+    .mi-flag { position: absolute; top: 0; left: 31px; width: 13px; height: 16px; background: #4A2F7A; border-radius: 0 8px 8px 0; }
+    .mi-note-name { font-size: 16px; color: #0E1C42; }
+    .mi-note-beats { font-size: 14px; color: #2E9E6B; }
+
+    /* ===== Time-signature mini visual ===== */
+    .mi-ts-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+    .mi-ts { background: #F1ECF9; border: 1px solid #D6C8EE; border-radius: 10px; padding: 10px 18px; text-align: center; min-width: 90px; }
+    .mi-ts-num { font-size: 26px; color: #4A2F7A; line-height: 1.05; font-weight: bold; }
+    .mi-ts-bar { height: 2px; background: #4A2F7A; margin: 2px auto; width: 26px; }
+    .mi-ts-label { font-size: 13px; color: #1a2340; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">MUSIC INTERMEDIATE III</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 3</div>
+        <div style="font-size: 12px; color: #666;">Rhythm</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lessons 3.1 to 3.2</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Beat, Note Values, Time Signatures</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">About how long</div>
+        <div style="font-size: 16px; color: #0e1c42;">about 40 min</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+    <!-- Title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lessons 3.1 to 3.2</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Rhythm in Detail</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">What is the difference between the beat and the rhythm?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.7;">Rhythm is the first parameter you study on its own. This week you will tell the steady <strong>beat</strong> apart from the <strong>rhythm</strong> that rides on top of it, learn how long different <strong>notes</strong> last, and read a <strong>time signature</strong>. Then you will perform a rhythm of your own.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> explain the difference between the beat and the rhythm.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> tell how many beats a whole, half, and quarter note last.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> read a simple time signature and perform a rhythm.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Headphones or speakers</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your Music Journal organizer</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your hands, for clapping</div></div>
+    </div>
+
+    <!-- PART 1: check-in -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9889; PART 1 &middot; LET'S BEGIN</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">When you tap your foot to a song, what are you feeling? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Exactly. That steady pulse is the beat. The rhythm is the pattern of longer and shorter notes that rides on top of it.">&#129350; The steady pulse</button>
+                <button data-response="Nice. The pattern of long and short sounds is the rhythm. Underneath it there is a steady beat you can tap.">&#129345; The pattern of the music</button>
+                <button data-response="That is okay. By the end of this lesson you will feel the steady beat and the rhythm that sits on top of it.">&#129300; I am not sure yet</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- PART 2: beat vs rhythm + note values -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#129345; PART 2 &middot; BEAT, RHYTHM, AND NOTE VALUES</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">The <strong>beat</strong> is the steady pulse, like a clock ticking. The <strong>rhythm</strong> is the pattern of long and short sounds that rides on top of the beat. We show how long a sound lasts with different <strong>note values</strong>. Study the four notes below and how many beats each one lasts.</p>
+
+        <!-- VISUAL: note values -->
+        <div class="mi-notes">
+            <div class="mi-note-card">
+                <div class="mi-note-art"><span class="mi-note-glyph"><span class="mi-head open" style="left: 8px;"></span></span></div>
+                <div class="mi-note-name"><strong>Whole note</strong></div>
+                <div class="mi-note-beats">4 beats</div>
+            </div>
+            <div class="mi-note-card">
+                <div class="mi-note-art"><span class="mi-note-glyph"><span class="mi-stem"></span><span class="mi-head open"></span></span></div>
+                <div class="mi-note-name"><strong>Half note</strong></div>
+                <div class="mi-note-beats">2 beats</div>
+            </div>
+            <div class="mi-note-card">
+                <div class="mi-note-art"><span class="mi-note-glyph"><span class="mi-stem"></span><span class="mi-head filled"></span></span></div>
+                <div class="mi-note-name"><strong>Quarter note</strong></div>
+                <div class="mi-note-beats">1 beat</div>
+            </div>
+            <div class="mi-note-card">
+                <div class="mi-note-art"><span class="mi-note-glyph"><span class="mi-stem"></span><span class="mi-flag"></span><span class="mi-head filled"></span></span></div>
+                <div class="mi-note-name"><strong>Eighth note</strong></div>
+                <div class="mi-note-beats">half a beat</div>
+            </div>
+        </div>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 10px 0 0 0;">Watch this video to hear how rhythm sits on top of a steady beat.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/JzEvEltvhfw" title="Rhythm in Detail" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=JzEvEltvhfw" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+    </div>
+
+    <!-- PART 3: time signatures + notation video + clap warm-up + try it -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128221; PART 3 &middot; TIME SIGNATURES AND NOTATION</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">A <strong>time signature</strong> sits at the start of the music. The top number tells how many beats are in each measure. The bottom number tells which note gets one beat. Here are three common ones:</p>
+
+        <!-- VISUAL: time signatures -->
+        <div class="mi-ts-row">
+            <div class="mi-ts">
+                <div class="mi-ts-num">4</div>
+                <div class="mi-ts-bar"></div>
+                <div class="mi-ts-num">4</div>
+                <div class="mi-ts-label">4 beats per measure</div>
+            </div>
+            <div class="mi-ts">
+                <div class="mi-ts-num">3</div>
+                <div class="mi-ts-bar"></div>
+                <div class="mi-ts-num">4</div>
+                <div class="mi-ts-label">3 beats per measure</div>
+            </div>
+            <div class="mi-ts">
+                <div class="mi-ts-num">2</div>
+                <div class="mi-ts-bar"></div>
+                <div class="mi-ts-num">4</div>
+                <div class="mi-ts-label">2 beats per measure</div>
+            </div>
+        </div>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 10px 0 0 0;">Watch this video on the basics of music notation.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/YfT0irsgB3Q" title="Basics in Notation" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=YfT0irsgB3Q" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+
+        <!-- Clap warm-up -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 16px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#128079; CLAP WARM-UP (TRY IT OUT LOUD)</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.65;">Tap a steady beat with your foot: 1, 2, 3, 4. Now clap this pattern over your beat: clap a <strong>quarter note</strong> (1 beat), then a <strong>half note</strong> (hold 2 beats), then a <strong>quarter note</strong> (1 beat). That is one measure of 4/4. Repeat it three times until it feels steady.</div>
+        </div>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; RHYTHM CHECK</div>
+            <div class="widget-question">Pick the best answer for each one. Use the note cards above to check your thinking.</div>
+
+            <div class="widget-row" data-correct="2" data-fb="Yes. A quarter note lasts one beat." data-hint="It is the filled notehead with a stem.">
+                <div class="widget-row-prompt">1. How many beats does a quarter note last?</div>
+                <div class="widget-options">
+                    <button data-choice="0">4 beats</button>
+                    <button data-choice="1">2 beats</button>
+                    <button data-choice="2">1 beat</button>
+                    <button data-choice="3">half a beat</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="3" data-fb="Right. A whole note lasts four beats." data-hint="It is the open notehead with no stem.">
+                <div class="widget-row-prompt">2. How many beats does a whole note last?</div>
+                <div class="widget-options">
+                    <button data-choice="0">1 beat</button>
+                    <button data-choice="1">2 beats</button>
+                    <button data-choice="2">half a beat</button>
+                    <button data-choice="3">4 beats</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="0" data-fb="Correct. The steady pulse you can tap your foot to is the beat." data-hint="It is the steady part, like a clock ticking.">
+                <div class="widget-row-prompt">3. The steady pulse you tap your foot to is the...</div>
+                <div class="widget-options">
+                    <button data-choice="0">Beat</button>
+                    <button data-choice="1">Melody</button>
+                    <button data-choice="2">Tone</button>
+                    <button data-choice="3">Harmony</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Yes. In 4/4 time there are four beats in each measure." data-hint="Look at the top number of the time signature.">
+                <div class="widget-row-prompt">4. In 4/4 time, how many beats are in each measure?</div>
+                <div class="widget-options">
+                    <button data-choice="0">2 beats</button>
+                    <button data-choice="1">4 beats</button>
+                    <button data-choice="2">3 beats</button>
+                    <button data-choice="3">1 beat</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Need Help (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#129303; NEED HELP?</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Mixing up beat and rhythm? Tap a steady beat with your foot. That never changes. Now clap a song over it. Your claps change length, the foot does not. The foot is the beat; your claps are the rhythm. Still stuck? Message your facilitator in your Canvas Inbox.</div>
+        </div>
+
+        <!-- Go Further (purple) -->
+        <details style="background: #FFFFFF; border: 1px solid #D6C8EE; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 17px; color: #0E1C42; cursor: pointer; list-style: none;">
+                <span style="color: #6B4E9E;">&#9654;</span>&nbsp; Go Further: more on reading notation
+            </summary>
+            <div style="font-size: 17px; color: #1a2340; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFE8F8;">
+                Want more practice reading note values? Watch this:<br />
+                <a href="https://www.youtube.com/watch?v=ZN41d7Txcq0" target="_blank" rel="noopener" style="color: #6B4E9E;">&#9654; More on notation and note values</a><br />
+                <span style="font-size: 14px; color: #888; font-style: italic;">This video is hosted on YouTube and belongs to its creator.</span>
+            </div>
+        </details>
+    </div>
+
+    <!-- Music Journal tie-in -->
+    <div style="background: #FDF3E3; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">&#128221; ADD A WEEKLY ENTRY TO YOUR MUSIC JOURNAL</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.65;">Open your <strong>Music Journal organizer</strong> and fill in this week's Weekly Entry. For <em>What I learned</em>, explain the difference between the beat and the rhythm in your own words. For <em>A new word</em>, write what a time signature tells you.</div>
+    </div>
+
+    <!-- What you'll do next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 3 Quick Check</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short quiz on beat, note values, and time signatures. You get more than one try.</div></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 3 Assignment: Perform a Rhythm</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Record yourself clapping or playing a rhythm using note values. Your facilitator will watch and give you feedback.</div></div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; KEEP THE BEAT</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">You can now tell the beat from the rhythm and read note values. Next week you study the second parameter, melody. Until then, tap a steady beat and clap a rhythm on top whenever a song comes on.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; MUSIC INTERMEDIATE III &middot; Quarter 1 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lessons 3.1 to 3.2 &middot; Rhythm in Detail</div>
+    <div style="font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5;">This lesson links to third-party videos used for educational purposes. They remain the property of their creators. Please do not download or redistribute them.</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME ===== -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

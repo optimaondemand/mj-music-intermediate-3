@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Intermediate III: Lesson 12 Note Values and Expression</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS — MUSIC in-lesson palette: green + purple ===== */
+    .optima-widget { background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 12px; color: #5A3E8C; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 18px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 16px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D6C8EE; border-radius: 8px; padding: 9px 16px; font-size: 15px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F1ECF9; border-color: #6B4E9E; }
+    .widget-options button.selected { background: #6B4E9E; color: #FFFFFF; border-color: #6B4E9E; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #2E9E6B; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #6B4E9E; color: #6B4E9E; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #F1ECF9; }
+
+    /* ===== Note-value visual (CSS-drawn notes) ===== */
+    .mi-notes { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+    .mi-note-card { flex: 1 1 150px; min-width: 150px; background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 4px solid #6B4E9E; border-radius: 10px; padding: 14px 16px; text-align: center; }
+    .mi-note-art { height: 66px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 8px; }
+    .mi-note-glyph { position: relative; width: 44px; height: 62px; display: inline-block; }
+    .mi-head { position: absolute; left: 6px; bottom: 4px; width: 28px; height: 20px; border-radius: 50%; transform: rotate(-22deg); }
+    .mi-head.filled { background: #4A2F7A; }
+    .mi-head.open { background: #FFFFFF; border: 3px solid #4A2F7A; box-sizing: border-box; }
+    .mi-stem { position: absolute; bottom: 12px; left: 31px; width: 3px; height: 46px; background: #4A2F7A; }
+    .mi-flag { position: absolute; top: 0; left: 31px; width: 13px; height: 16px; background: #4A2F7A; border-radius: 0 8px 8px 0; }
+    .mi-note-name { font-size: 16px; color: #0E1C42; }
+    .mi-note-beats { font-size: 14px; color: #2E9E6B; }
+
+    /* ===== Dynamics scale visual ===== */
+    .mi-dyn { display: flex; align-items: stretch; margin: 16px 0 4px 0; border-radius: 8px; overflow: hidden; border: 1px solid #D6C8EE; }
+    .mi-dyn-step { flex: 1; text-align: center; padding: 14px 4px; }
+    .mi-dyn-sym { display: block; font-weight: bold; line-height: 1.1; }
+    .mi-dyn-word { display: block; font-size: 11px; margin-top: 4px; }
+    .mi-dyn-cap { display: flex; justify-content: space-between; font-size: 13px; color: #5A3E8C; margin: 0 2px 14px 2px; }
+
+    /* ===== Articulation pair ===== */
+    .mi-art-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+    .mi-art { flex: 1 1 220px; min-width: 220px; background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 4px solid #2E9E6B; border-radius: 10px; padding: 14px 16px; }
+    .mi-art-name { font-size: 16px; color: #0E1C42; margin-bottom: 8px; }
+    .mi-art-art { display: flex; align-items: center; gap: 8px; height: 30px; }
+    .mi-art-dot { width: 14px; height: 14px; border-radius: 50%; background: #6B4E9E; }
+    .mi-art-line { height: 5px; background: #6B4E9E; border-radius: 3px; flex: 1; }
+
+    /* ===== Crescendo / decrescendo hairpins (CSS-drawn) ===== */
+    .mi-hair-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+    .mi-hair { flex: 1 1 220px; min-width: 220px; background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 4px solid #C7922C; border-radius: 10px; padding: 14px 16px; }
+    .mi-hair-name { font-size: 16px; color: #0E1C42; margin-bottom: 10px; }
+    .mi-hair-art { height: 26px; display: flex; align-items: center; }
+    .mi-hair-open { width: 100%; height: 0; border-top: 4px solid #C7922C; transform: scaleY(1); position: relative; }
+    .mi-hair-pin-grow { width: 100%; height: 22px; background: linear-gradient(to right, transparent 0, transparent 0), conic-gradient(from 0deg, transparent 0 0); }
+    .mi-cresc { width: 100%; height: 22px; clip-path: polygon(0 50%, 100% 0, 100% 100%); background: #C7922C; }
+    .mi-decresc { width: 100%; height: 22px; clip-path: polygon(0 0, 0 100%, 100% 50%); background: #C7922C; }
+    .mi-hair-cap { font-size: 13px; color: #8A6A1E; margin-top: 8px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">MUSIC INTERMEDIATE III</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 12</div>
+        <div style="font-size: 12px; color: #666;">Note Values and Expression</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 12</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Note Values and Expression Review</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">About how long</div>
+        <div style="font-size: 16px; color: #0e1c42;">about 30 min</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+    <!-- Title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 12</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Note Values and Expression</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <!-- LEAD VISUAL: note values + dynamics, before any long prose -->
+    <div style="background: #FFFFFF; border-top: 3px solid #6B4E9E; border: 1px solid #D6C8EE; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #5A3E8C; margin-bottom: 12px;">&#127925; YOUR REVIEW AT A GLANCE</div>
+
+        <!-- VISUAL: note values -->
+        <div style="font-size: 16px; color: #0e1c42; margin-bottom: 4px;"><strong>Note values: how long each note lasts</strong></div>
+        <div class="mi-notes">
+            <div class="mi-note-card">
+                <div class="mi-note-art"><span class="mi-note-glyph"><span class="mi-head open" style="left: 8px;"></span></span></div>
+                <div class="mi-note-name"><strong>Whole note</strong></div>
+                <div class="mi-note-beats">4 beats</div>
+            </div>
+            <div class="mi-note-card">
+                <div class="mi-note-art"><span class="mi-note-glyph"><span class="mi-stem"></span><span class="mi-head open"></span></span></div>
+                <div class="mi-note-name"><strong>Half note</strong></div>
+                <div class="mi-note-beats">2 beats</div>
+            </div>
+            <div class="mi-note-card">
+                <div class="mi-note-art"><span class="mi-note-glyph"><span class="mi-stem"></span><span class="mi-head filled"></span></span></div>
+                <div class="mi-note-name"><strong>Quarter note</strong></div>
+                <div class="mi-note-beats">1 beat</div>
+            </div>
+            <div class="mi-note-card">
+                <div class="mi-note-art"><span class="mi-note-glyph"><span class="mi-stem"></span><span class="mi-flag"></span><span class="mi-head filled"></span></span></div>
+                <div class="mi-note-name"><strong>Eighth note</strong></div>
+                <div class="mi-note-beats">half a beat</div>
+            </div>
+        </div>
+
+        <!-- VISUAL: dynamics scale pp to ff -->
+        <div style="font-size: 16px; color: #0e1c42; margin: 18px 0 4px 0;"><strong>Dynamics: how loud or soft the music is</strong></div>
+        <div class="mi-dyn">
+            <div class="mi-dyn-step" style="background:#E3D7F2; color:#3B2766;"><span class="mi-dyn-sym" style="font-size:15px;">pp</span><span class="mi-dyn-word">very soft</span></div>
+            <div class="mi-dyn-step" style="background:#C9B3E6; color:#3B2766;"><span class="mi-dyn-sym" style="font-size:16px;">p</span><span class="mi-dyn-word">soft</span></div>
+            <div class="mi-dyn-step" style="background:#A98BD6; color:#2A1B4A;"><span class="mi-dyn-sym" style="font-size:17px;">mp</span><span class="mi-dyn-word">medium soft</span></div>
+            <div class="mi-dyn-step" style="background:#8763C0; color:#FFFFFF;"><span class="mi-dyn-sym" style="font-size:18px;">mf</span><span class="mi-dyn-word">medium loud</span></div>
+            <div class="mi-dyn-step" style="background:#6B4E9E; color:#FFFFFF;"><span class="mi-dyn-sym" style="font-size:19px;">f</span><span class="mi-dyn-word">loud</span></div>
+            <div class="mi-dyn-step" style="background:#4A2F7A; color:#FFFFFF;"><span class="mi-dyn-sym" style="font-size:21px;">ff</span><span class="mi-dyn-word">very loud</span></div>
+        </div>
+        <div class="mi-dyn-cap"><span>softer &#8592;</span><span>&#8594; louder</span></div>
+    </div>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">How do note values and expression symbols work together to shape a piece of music?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.7;">This is the Quarter 2 checkpoint week. You will pull together two big ideas from earlier modules: how long notes last, and the symbols composers use to show feeling. This review readies you for the cumulative quiz.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> tell how many beats whole, half, quarter, and eighth notes last.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> read the expression symbols from pp to ff, plus crescendo and decrescendo.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> tell the difference between legato and staccato articulation.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Headphones or speakers</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your Music Journal organizer</div></div>
+    </div>
+
+    <!-- PART 1: check-in -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9889; PART 1 &middot; LET'S BEGIN</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">Before this review, which idea feels strongest in your memory right now? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Great. Note values are how long each note lasts: a whole note is 4 beats, a half note is 2, a quarter note is 1, and an eighth note is half a beat. This review will lock that in.">&#127925; How long notes last</button>
+                <button data-response="Nice. The loud-and-soft markings are dynamics, and they run from pp (very soft) to ff (very loud). This review goes deeper.">&#128264; The loud and soft symbols</button>
+                <button data-response="That is okay. By the end of this review you will feel steady with both note values and the expression symbols, ready for the checkpoint quiz.">&#129300; I want to review both</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- PART 2: note values review -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#129345; PART 2 &middot; NOTE VALUES REVIEW</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;"><strong>Note values</strong> tell you how long a note lasts. Look back at the four notes in the visual at the top of this page. Each one is held for a set number of beats.</p>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">A <strong>whole note</strong> lasts 4 beats. A <strong>half note</strong> lasts 2 beats, so two half notes fill the same time as one whole note. A <strong>quarter note</strong> lasts 1 beat. An <strong>eighth note</strong> lasts half a beat, so two eighth notes fit into one beat.</p>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">Notice the pattern: each note is worth half as long as the one before it. That halving is how the whole family of note values is built.</p>
+    </div>
+
+    <!-- PART 3: expression symbols review -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128264; PART 3 &middot; EXPRESSION SYMBOLS REVIEW</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;"><strong>Expression symbols</strong> tell a player how the music should feel. The <strong>dynamics</strong> in the strip at the top run from pp (very soft) up through p, mp, mf, f, and ff (very loud).</p>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 10px 0 4px 0;">Two symbols show a gradual change in volume. A <strong>crescendo</strong> grows louder, and a <strong>decrescendo</strong> grows softer. Each looks like a hairpin shape:</p>
+
+        <!-- VISUAL: crescendo / decrescendo hairpins -->
+        <div class="mi-hair-row">
+            <div class="mi-hair">
+                <div class="mi-hair-name"><strong>Crescendo</strong> (grow louder)</div>
+                <div class="mi-hair-art"><span class="mi-cresc"></span></div>
+                <div class="mi-hair-cap">A hairpin that opens wider from left to right. The music gets louder.</div>
+            </div>
+            <div class="mi-hair">
+                <div class="mi-hair-name"><strong>Decrescendo</strong> (grow softer)</div>
+                <div class="mi-hair-art"><span class="mi-decresc"></span></div>
+                <div class="mi-hair-cap">A hairpin that closes narrower from left to right. The music gets softer.</div>
+            </div>
+        </div>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 14px 0 4px 0;"><strong>Articulation</strong> is how the notes are played: smoothly connected or short and separated. The two to know are <strong>legato</strong> and <strong>staccato</strong>.</p>
+
+        <!-- VISUAL: legato vs staccato -->
+        <div class="mi-art-row">
+            <div class="mi-art">
+                <div class="mi-art-name"><strong>Legato</strong> (smooth and connected)</div>
+                <div class="mi-art-art"><span class="mi-art-line"></span></div>
+                <div style="font-size: 13px; color: #5A3E8C; margin-top: 8px;">Notes flow into each other, like singing one long line.</div>
+            </div>
+            <div class="mi-art">
+                <div class="mi-art-name"><strong>Staccato</strong> (short and separated)</div>
+                <div class="mi-art-art"><span class="mi-art-dot"></span><span class="mi-art-dot"></span><span class="mi-art-dot"></span><span class="mi-art-dot"></span><span class="mi-art-dot"></span></div>
+                <div style="font-size: 13px; color: #5A3E8C; margin-top: 8px;">Notes are crisp and detached, like little bounces.</div>
+            </div>
+        </div>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; REVIEW CHECK</div>
+            <div class="widget-question">Pick the best answer for each one. Use the visuals above to check your thinking.</div>
+
+            <div class="widget-row" data-correct="3" data-fb="Yes. A whole note lasts four beats." data-hint="Look at the open notehead with no stem in the note row above.">
+                <div class="widget-row-prompt">1. How many beats does a whole note last?</div>
+                <div class="widget-options">
+                    <button data-choice="0">1 beat</button>
+                    <button data-choice="1">2 beats</button>
+                    <button data-choice="2">half a beat</button>
+                    <button data-choice="3">4 beats</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="0" data-fb="Right. pp (pianissimo) means very soft." data-hint="Look at the soft end of the dynamics strip above.">
+                <div class="widget-row-prompt">2. Which marking means very soft?</div>
+                <div class="widget-options">
+                    <button data-choice="0">pp</button>
+                    <button data-choice="1">mf</button>
+                    <button data-choice="2">f</button>
+                    <button data-choice="3">ff</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="2" data-fb="Correct. A crescendo is the hairpin that opens wider, so the music grows louder." data-hint="Think about the hairpin that opens wider from left to right.">
+                <div class="widget-row-prompt">3. A crescendo tells the music to...</div>
+                <div class="widget-options">
+                    <button data-choice="0">stop suddenly</button>
+                    <button data-choice="1">grow softer</button>
+                    <button data-choice="2">grow louder</button>
+                    <button data-choice="3">speed up</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Yes. Smooth, connected notes are legato." data-hint="It is the smooth, flowing one, not the bouncy dots.">
+                <div class="widget-row-prompt">4. Smooth, connected notes are called...</div>
+                <div class="widget-options">
+                    <button data-choice="0">staccato</button>
+                    <button data-choice="1">legato</button>
+                    <button data-choice="2">forte</button>
+                    <button data-choice="3">tempo</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Need Help (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#129303; NEED HELP?</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Mixing up crescendo and decrescendo? Picture the hairpin shape. Crescendo opens wider as it goes, so the sound grows. Decrescendo closes narrower, so the sound shrinks. Still unsure? Message your facilitator in your Canvas Inbox.</div>
+        </div>
+
+        <!-- Go Further (purple) -->
+        <details style="background: #FFFFFF; border: 1px solid #D6C8EE; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 17px; color: #0E1C42; cursor: pointer; list-style: none;">
+                <span style="color: #6B4E9E;">&#9654;</span>&nbsp; Go Further: hear the symbols at work
+            </summary>
+            <div style="font-size: 17px; color: #1a2340; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFE8F8;">
+                Play a piece you enjoy and listen for one crescendo, a moment where the sound grows louder, then one decrescendo where it fades. Next, notice whether a melody is smooth (legato) or short and bouncy (staccato). Naming what you hear on purpose is how musicians review.
+            </div>
+        </details>
+    </div>
+
+    <!-- Music Journal tie-in -->
+    <div style="background: #FDF3E3; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">&#128221; ADD A WEEKLY ENTRY TO YOUR MUSIC JOURNAL</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.65;">Open your <strong>Music Journal organizer</strong> and add a new Weekly Entry. For <em>What I learned</em>, list the four note values and how many beats each one lasts. For <em>A new word</em>, write what a crescendo and a decrescendo tell the music to do.</div>
+    </div>
+
+    <!-- What you'll do next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Cumulative Review Quiz</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A 10-question checkpoint over Quarter 1 and early Quarter 2. You get more than one try.</div></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Expression in Music Quiz</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Identify each expression symbol and what it means. You get more than one try.</div></div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; READY FOR THE CHECKPOINT</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">You can now name note values from whole to eighth and read the expression symbols from pp to ff, plus crescendo, decrescendo, legato, and staccato. This week's two quizzes look back over the quarter, so review your Music Journal before you begin and take your time.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; MUSIC INTERMEDIATE III &middot; Quarter 2 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 12 &middot; Note Values and Expression</div>
+    <div style="font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5;">All visuals on this page are drawn with simple shapes for learning. This is a review and checkpoint week.</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME ===== -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

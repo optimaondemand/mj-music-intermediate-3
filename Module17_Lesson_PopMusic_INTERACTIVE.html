@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Intermediate III: Lesson 17 Pop Music and Verse-Chorus Form</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS — MUSIC in-lesson palette: green + purple ===== */
+    .optima-widget { background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 12px; color: #5A3E8C; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 18px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 16px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D6C8EE; border-radius: 8px; padding: 9px 16px; font-size: 15px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F1ECF9; border-color: #6B4E9E; }
+    .widget-options button.selected { background: #6B4E9E; color: #FFFFFF; border-color: #6B4E9E; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #2E9E6B; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #6B4E9E; color: #6B4E9E; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #F1ECF9; }
+
+    /* ===== Video embed (responsive 16:9) ===== */
+    .mi-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 12px 0 4px 0; border: 2px solid #6B4E9E; }
+    .mi-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .mi-video-credit { font-size: 12px; color: #888; font-style: italic; margin: 0 0 14px 2px; }
+
+    /* ===== Song-form diagram (CORE VISUAL) ===== */
+    .mi-form { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 16px 0 8px 0; }
+    .mi-form-block { flex: 1; min-width: 92px; border-radius: 10px; padding: 16px 10px; text-align: center; color: #FFFFFF; }
+    .mi-form-label { font-size: 17px; line-height: 1.2; }
+    .mi-form-sub { font-size: 11px; opacity: 0.92; margin-top: 4px; }
+    .mi-verse { background: #2E9E6B; }
+    .mi-chorus { background: #6B4E9E; }
+    .mi-bridge { background: #C7922C; }
+    .mi-form-key { display: flex; flex-wrap: wrap; gap: 16px; margin: 4px 0 6px 2px; font-size: 13px; color: #1a2340; }
+    .mi-form-key span { display: inline-flex; align-items: center; gap: 6px; }
+    .mi-key-dot { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+
+    /* ===== Fact card ===== */
+    .mi-fact { background: #F1ECF9; border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+    .mi-fact-line { font-size: 16px; color: #0E1C42; line-height: 1.8; }
+    .mi-fact-label { color: #5A3E8C; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">MUSIC INTERMEDIATE III</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 17</div>
+        <div style="font-size: 12px; color: #666;">Pop Music Styles</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 17</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Pop Music and Verse-Chorus Form</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">About how long</div>
+        <div style="font-size: 16px; color: #0e1c42;">about 35 min</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+    <!-- Title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 17</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Pop Music and Verse-Chorus Form</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <!-- CORE VISUAL: song-form diagram, lead with it -->
+    <div style="background: #FFFFFF; border-top: 3px solid #6B4E9E; border: 1px solid #D6C8EE; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #5A3E8C; margin-bottom: 8px;">&#127925; THE SHAPE OF A POP SONG</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0;">Most pop songs are built on <strong>verse-chorus form</strong>. Read this diagram left to right, the way the song moves in time:</div>
+        <div class="mi-form">
+            <div class="mi-form-block mi-verse"><div class="mi-form-label">Verse</div><div class="mi-form-sub">tells the story</div></div>
+            <div class="mi-form-block mi-chorus"><div class="mi-form-label">Chorus</div><div class="mi-form-sub">catchy, repeats</div></div>
+            <div class="mi-form-block mi-verse"><div class="mi-form-label">Verse</div><div class="mi-form-sub">story continues</div></div>
+            <div class="mi-form-block mi-chorus"><div class="mi-form-label">Chorus</div><div class="mi-form-sub">catchy, repeats</div></div>
+            <div class="mi-form-block mi-bridge"><div class="mi-form-label">Bridge</div><div class="mi-form-sub">adds contrast</div></div>
+            <div class="mi-form-block mi-chorus"><div class="mi-form-label">Chorus</div><div class="mi-form-sub">catchy, repeats</div></div>
+        </div>
+        <div class="mi-form-key">
+            <span><span class="mi-key-dot" style="background:#2E9E6B;"></span> Verse</span>
+            <span><span class="mi-key-dot" style="background:#6B4E9E;"></span> Chorus</span>
+            <span><span class="mi-key-dot" style="background:#C7922C;"></span> Bridge</span>
+        </div>
+        <div style="font-size: 15px; color: #5A3E8C; line-height: 1.6;">Studying the order of these sections is called studying the <strong>form</strong> of a song.</div>
+    </div>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">What makes music "pop," and how is a pop song put together?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.7;"><strong>Pop music</strong> is popular, widely heard music. Many pop songs share the same building plan, called <strong>verse-chorus form</strong>. This week you learn to hear that plan and describe it.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> describe what pop music is.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> identify verse-chorus form and its parts.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> analyze the form of a song.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Headphones or speakers</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your Music Journal organizer</div></div>
+    </div>
+
+    <!-- PART 1: check-in -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9889; PART 1 &middot; LET'S BEGIN</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">When you think of a pop song you like, what catches your ear first? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Great. That repeating, catchy part is usually the chorus, and you will learn why it sticks.">&#127908; The catchy part that repeats</button>
+                <button data-response="Nice. The part that tells the story and changes each time is the verse. You will learn how it fits the form.">&#127925; The part that tells a story</button>
+                <button data-response="Perfect. The beat is part of what makes pop feel pop. Today you also learn its building plan.">&#129345; The beat that makes me move</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- PART 2: what is pop + video -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; WHAT IS POP MUSIC?</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;"><strong>Pop</strong> is short for <strong>popular</strong>. Pop music is the music that many people hear and enjoy at the same time, on the radio, online, and at events. It tends to be catchy and easy to sing along with. Watch this video to learn more about pop music.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/CLLpSmaof4E" title="Pop Music" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=CLLpSmaof4E" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+    </div>
+
+    <!-- PART 3: verse-chorus form, parts, fact card -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127911; PART 3 &middot; VERSE-CHORUS FORM</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">Look back at the diagram at the top. A pop song usually moves through three kinds of sections. Here is what each one does:</p>
+
+        <!-- VISUAL: parts fact card -->
+        <div class="mi-fact">
+            <div class="mi-fact-line"><span class="mi-fact-label">Verse:</span> tells the story and changes each time you hear it</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Chorus:</span> repeats, and is the catchy part you remember</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Bridge:</span> a different section that adds contrast before a final chorus</div>
+        </div>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 12px 0 0 0;">When you name the order of these sections in a song, you are describing its <strong>form</strong>. The order Verse, Chorus, Verse, Chorus, Bridge, Chorus is one of the most common forms in pop music.</p>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; FORM CHECK</div>
+            <div class="widget-question">Pick the best answer for each one.</div>
+
+            <div class="widget-row" data-correct="0" data-fb="Yes. Pop is short for popular, music that many people hear and enjoy." data-hint="Think about what the word pop is short for.">
+                <div class="widget-row-prompt">1. Pop music is best described as...</div>
+                <div class="widget-options">
+                    <button data-choice="0">popular, widely heard music</button>
+                    <button data-choice="1">music only for orchestras</button>
+                    <button data-choice="2">music with no singing</button>
+                    <button data-choice="3">music from the 1700s only</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="3" data-fb="Right. The chorus repeats and is the catchy part you remember." data-hint="Which part comes back again and again?">
+                <div class="widget-row-prompt">2. In a pop song, the part that repeats and is the catchy part is the...</div>
+                <div class="widget-options">
+                    <button data-choice="0">bridge</button>
+                    <button data-choice="1">verse</button>
+                    <button data-choice="2">intro count-off</button>
+                    <button data-choice="3">chorus</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="2" data-fb="Correct. The verse tells the story and changes each time." data-hint="Which part carries the story and changes?">
+                <div class="widget-row-prompt">3. Which section tells the story and changes each time?</div>
+                <div class="widget-options">
+                    <button data-choice="0">the chorus</button>
+                    <button data-choice="1">the bridge</button>
+                    <button data-choice="2">the verse</button>
+                    <button data-choice="3">the title</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Yes. Studying the order of sections in a song is studying its form." data-hint="What do we call the plan or order of a song's sections?">
+                <div class="widget-row-prompt">4. Describing the order of verse, chorus, and bridge is studying a song's...</div>
+                <div class="widget-options">
+                    <button data-choice="0">price</button>
+                    <button data-choice="1">form</button>
+                    <button data-choice="2">volume</button>
+                    <button data-choice="3">cover art</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Need Help (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#129303; NEED HELP?</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Not sure how to spot the form? Pick a pop song you know and listen for the part that repeats. That is the chorus. The parts in between that change are the verses. Still stuck? Message your facilitator in your Canvas Inbox.</div>
+        </div>
+
+        <!-- Go Further (purple) -->
+        <details style="background: #FFFFFF; border: 1px solid #D6C8EE; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 17px; color: #0E1C42; cursor: pointer; list-style: none;">
+                <span style="color: #6B4E9E;">&#9654;</span>&nbsp; Go Further: listen for the form yourself
+            </summary>
+            <div style="font-size: 17px; color: #1a2340; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFE8F8;">
+                Choose a pop song you enjoy and play it once just to listen. The second time, keep the diagram nearby and jot the order of sections you hear: Verse, Chorus, Bridge. See if it matches the common form, or if the artist surprises you with a different order.
+            </div>
+        </details>
+    </div>
+
+    <!-- Music Journal tie-in -->
+    <div style="background: #FDF3E3; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">&#128221; ADD A WEEKLY ENTRY TO YOUR MUSIC JOURNAL</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.65;">Open your <strong>Music Journal organizer</strong> and add a new Weekly Entry. For <em>What I learned</em>, describe verse-chorus form in your own words. For <em>A new word</em>, write <strong>form</strong> and what it means. You will reuse these notes in this week's Pop Artist Essay.</div>
+    </div>
+
+    <!-- What you'll do next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 17 Quick Check</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short quiz on pop music and verse-chorus form. You get more than one try.</div></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 17 Assignment: Pop Artist Essay</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Use the essay template to write about a pop artist you choose. Your facilitator will read it and give feedback.</div></div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; A LOOK AT FORM</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">You learned what pop music is and how verse-chorus form gives a song its shape. Now you can listen to almost any pop song and name its parts. Keep that diagram in mind as you choose an artist for your essay.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; MUSIC INTERMEDIATE III &middot; Quarter 2 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 17 &middot; Pop Music and Verse-Chorus Form</div>
+    <div style="font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5;">This lesson links to third-party videos used for educational purposes. They remain the property of their creators. Please do not download or redistribute them.</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME ===== -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Intermediate III: Lesson 15 Beethoven and Expression Symbols</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS — MUSIC in-lesson palette: green + purple ===== */
+    .optima-widget { background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 12px; color: #5A3E8C; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 18px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 16px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D6C8EE; border-radius: 8px; padding: 9px 16px; font-size: 15px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F1ECF9; border-color: #6B4E9E; }
+    .widget-options button.selected { background: #6B4E9E; color: #FFFFFF; border-color: #6B4E9E; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #2E9E6B; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #6B4E9E; color: #6B4E9E; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #F1ECF9; }
+
+    /* ===== Video embed (responsive 16:9) ===== */
+    .mi-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 12px 0 4px 0; border: 2px solid #6B4E9E; }
+    .mi-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .mi-video-credit { font-size: 12px; color: #888; font-style: italic; margin: 0 0 14px 2px; }
+
+    /* ===== Expression symbols chart (core visual) ===== */
+    .mi-exp { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 10px; padding: 16px 18px; margin: 16px 0 4px 0; }
+    .mi-exp-title { font-size: 13px; color: #5A3E8C; margin-bottom: 12px; letter-spacing: 0.3px; }
+    .mi-dyn { display: flex; align-items: stretch; border-radius: 8px; overflow: hidden; border: 1px solid #D6C8EE; }
+    .mi-dyn-step { flex: 1; text-align: center; padding: 14px 4px; }
+    .mi-dyn-sym { display: block; font-weight: bold; line-height: 1.1; font-style: italic; }
+    .mi-dyn-word { display: block; font-size: 11px; margin-top: 4px; }
+    .mi-dyn-cap { display: flex; justify-content: space-between; font-size: 13px; color: #5A3E8C; margin: 6px 2px 16px 2px; }
+
+    /* ===== Hairpins (crescendo / decrescendo) ===== */
+    .mi-hair-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 2px 0; }
+    .mi-hair { flex: 1 1 240px; min-width: 240px; background: #F1ECF9; border: 1px solid #D6C8EE; border-top: 4px solid #2E9E6B; border-radius: 10px; padding: 14px 16px; }
+    .mi-hair-name { font-size: 16px; color: #0E1C42; margin-bottom: 4px; }
+    .mi-hair-sub { font-size: 13px; color: #5A3E8C; margin-bottom: 12px; }
+    .mi-hairpin { height: 26px; }
+    .mi-hairpin-open { border-left: 0; border-right: 3px solid #6B4E9E; border-top: 3px solid #6B4E9E; border-bottom: 3px solid #6B4E9E; border-radius: 0 6px 6px 0; width: 80%; height: 22px; clip-path: polygon(0 50%, 100% 0, 100% 100%); background: linear-gradient(to right, #E3D7F2, #6B4E9E); }
+    .mi-hairpin-close { width: 80%; height: 22px; clip-path: polygon(0 0, 100% 50%, 0 100%); background: linear-gradient(to right, #6B4E9E, #E3D7F2); border-radius: 6px; }
+
+    /* ===== Beethoven fact card ===== */
+    .mi-fact { background: #F1ECF9; border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+    .mi-fact-line { font-size: 16px; color: #0E1C42; line-height: 1.8; }
+    .mi-fact-label { color: #5A3E8C; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">MUSIC INTERMEDIATE III</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 15</div>
+        <div style="font-size: 12px; color: #666;">Beethoven, Part 1</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 15</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Beethoven and Expression Symbols</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">About how long</div>
+        <div style="font-size: 16px; color: #0e1c42;">about 40 min</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+    <!-- Title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 15</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Beethoven and Expression Symbols</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <!-- LEAD VISUAL: expression symbols chart -->
+    <div class="mi-exp">
+        <div class="mi-exp-title">&#127925; EXPRESSION SYMBOLS: HOW LOUD OR SOFT TO PLAY</div>
+        <div class="mi-dyn">
+            <div class="mi-dyn-step" style="background:#E3D7F2; color:#3B2766;"><span class="mi-dyn-sym" style="font-size:15px;">pp</span><span class="mi-dyn-word">very soft</span></div>
+            <div class="mi-dyn-step" style="background:#C9B3E6; color:#3B2766;"><span class="mi-dyn-sym" style="font-size:16px;">p</span><span class="mi-dyn-word">soft</span></div>
+            <div class="mi-dyn-step" style="background:#A98BD6; color:#2A1B4A;"><span class="mi-dyn-sym" style="font-size:17px;">mp</span><span class="mi-dyn-word">medium soft</span></div>
+            <div class="mi-dyn-step" style="background:#8763C0; color:#FFFFFF;"><span class="mi-dyn-sym" style="font-size:18px;">mf</span><span class="mi-dyn-word">medium loud</span></div>
+            <div class="mi-dyn-step" style="background:#6B4E9E; color:#FFFFFF;"><span class="mi-dyn-sym" style="font-size:19px;">f</span><span class="mi-dyn-word">loud</span></div>
+            <div class="mi-dyn-step" style="background:#4A2F7A; color:#FFFFFF;"><span class="mi-dyn-sym" style="font-size:21px;">ff</span><span class="mi-dyn-word">very loud</span></div>
+        </div>
+        <div class="mi-dyn-cap"><span>softer &#8592;</span><span>&#8594; louder</span></div>
+
+        <div class="mi-hair-row">
+            <div class="mi-hair">
+                <div class="mi-hair-name"><strong>Crescendo</strong></div>
+                <div class="mi-hair-sub">gradually louder &middot; the hairpin opens wider</div>
+                <div class="mi-hairpin"><div class="mi-hairpin-open"></div></div>
+            </div>
+            <div class="mi-hair">
+                <div class="mi-hair-name"><strong>Decrescendo</strong> (diminuendo)</div>
+                <div class="mi-hair-sub">gradually softer &middot; the hairpin closes</div>
+                <div class="mi-hairpin"><div class="mi-hairpin-close"></div></div>
+            </div>
+        </div>
+    </div>
+    <p class="mi-video-credit">These shapes are drawn here to show how the symbols look in printed music.</p>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">How do the symbols above tell a player to grow louder or softer, and how did Beethoven use them to create emotion?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.7;">This week you meet <strong>Ludwig van Beethoven</strong> and read the <strong>expression symbols</strong> that bring his music to life: the markings from pp to ff, plus <strong>crescendo</strong> and <strong>decrescendo</strong>.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> describe who Beethoven was.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> read crescendo and decrescendo and the pp-to-ff markings.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> explain how dynamics create emotion in Symphony No. 5.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Headphones or speakers</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your Music Journal organizer</div></div>
+    </div>
+
+    <!-- PART 1: check-in -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9889; PART 1 &middot; LET'S BEGIN</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">Have you heard the famous four short notes that open Beethoven's Symphony No. 5? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Great. Those four notes are the famous Fate motif. This week you learn the symbols Beethoven used to make them feel so powerful.">&#127925; Yes, I know that tune</button>
+                <button data-response="You may have heard it in a movie or show. It is one of the most famous openings in all of music, and you will study it this week.">&#129300; Maybe, it sounds familiar</button>
+                <button data-response="That is okay. By the end of this lesson you will know the opening of Symphony No. 5 and the symbols Beethoven used.">&#127911; Not yet</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- PART 2: Beethoven + fact card + video -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127932; PART 2 &middot; WHO WAS BEETHOVEN?</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;"><strong>Ludwig van Beethoven</strong> was a German composer who bridged the Classical and Romantic periods. He kept composing even as he slowly lost his hearing.</p>
+
+        <!-- VISUAL: Beethoven fact card -->
+        <div class="mi-fact">
+            <div class="mi-fact-line"><span class="mi-fact-label">Who:</span> Ludwig van Beethoven, a German composer</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Lived:</span> 1770 to 1827 A.D.</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Bridged:</span> the Classical and Romantic periods</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Remembered for:</span> keeping on composing even as he lost his hearing</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Famous work:</span> Symphony No. 5, with its four-note "Fate" motif</div>
+        </div>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 12px 0 0 0;">His Symphony No. 5 opens with a famous four-note <strong>Fate motif</strong>: three short notes and one long note. Watch this video to hear it and learn the story behind it.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/7ujEAN2s27s" title="Beethoven and the Fate Symphony" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=7ujEAN2s27s" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+    </div>
+
+    <!-- PART 3: expression symbols + emotion + video + try it -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128264; PART 3 &middot; READING EXPRESSION SYMBOLS</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">Look back at the chart at the top. The <strong>dynamic markings</strong> run from <em>pp</em> (very soft) to <em>ff</em> (very loud). When the music should grow louder little by little, the score shows a <strong>crescendo</strong>, an opening hairpin. When it should grow softer, the score shows a <strong>decrescendo</strong> (also called diminuendo), a closing hairpin.</p>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 10px 0 0 0;">Beethoven used these choices to create emotion. In Symphony No. 5 he moves from soft, tense moments to sudden loud bursts, so the music can feel like a struggle and then a triumph. Watch this video on the expression and music symbols in Beethoven's 5th.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/NWEVKyEwi4A" title="Expression and music symbols in Beethoven's 5th" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=NWEVKyEwi4A" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; EXPRESSION SYMBOLS CHECK</div>
+            <div class="widget-question">Pick the best answer for each one.</div>
+
+            <div class="widget-row" data-correct="2" data-fb="Yes. A crescendo means the music grows gradually louder." data-hint="Look at the opening hairpin in the chart above.">
+                <div class="widget-row-prompt">1. A crescendo tells the player to...</div>
+                <div class="widget-options">
+                    <button data-choice="0">stop playing</button>
+                    <button data-choice="1">play gradually softer</button>
+                    <button data-choice="2">play gradually louder</button>
+                    <button data-choice="3">play faster</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="3" data-fb="Right. ff (fortissimo) is the loudest marking on the chart." data-hint="Look at the loud end of the pp-to-ff scale.">
+                <div class="widget-row-prompt">2. Which marking means the music is the loudest?</div>
+                <div class="widget-options">
+                    <button data-choice="0">pp</button>
+                    <button data-choice="1">p</button>
+                    <button data-choice="2">mp</button>
+                    <button data-choice="3">ff</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="0" data-fb="Yes. A decrescendo (diminuendo) means the music grows gradually softer." data-hint="It is the closing hairpin in the chart above.">
+                <div class="widget-row-prompt">3. A decrescendo, or diminuendo, tells the player to...</div>
+                <div class="widget-options">
+                    <button data-choice="0">play gradually softer</button>
+                    <button data-choice="1">play gradually louder</button>
+                    <button data-choice="2">play higher notes</button>
+                    <button data-choice="3">play lower notes</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Correct. Beethoven was a German composer who bridged the Classical and Romantic periods." data-hint="Look back at the fact card in Part 2.">
+                <div class="widget-row-prompt">4. Who was Ludwig van Beethoven?</div>
+                <div class="widget-options">
+                    <button data-choice="0">an American rock singer</button>
+                    <button data-choice="1">a German composer (1770 to 1827)</button>
+                    <button data-choice="2">a jazz drummer</button>
+                    <button data-choice="3">a modern pop star</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Need Help (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#129303; NEED HELP?</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Mixing up the hairpins? An opening shape means the sound is growing, so it is a crescendo (louder). A closing shape means the sound is shrinking, so it is a decrescendo (softer). Still stuck? Message your facilitator in your Canvas Inbox.</div>
+        </div>
+
+        <!-- Go Further (purple) -->
+        <details style="background: #FFFFFF; border: 1px solid #D6C8EE; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 17px; color: #0E1C42; cursor: pointer; list-style: none;">
+                <span style="color: #6B4E9E;">&#9654;</span>&nbsp; Go Further: more on Beethoven's 5th
+            </summary>
+            <div style="font-size: 17px; color: #1a2340; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFE8F8;">
+                Listen and learn more about Symphony No. 5:<br />
+                <a href="https://www.youtube.com/watch?v=7n0tNSFJQ34" target="_blank" rel="noopener" style="color: #6B4E9E;">&#9654; More on Beethoven's 5th</a> &middot;
+                <a href="https://www.youtube.com/watch?v=vcBn04IyELc" target="_blank" rel="noopener" style="color: #6B4E9E;">&#9654; Hearing the Fate motif</a><br />
+                <span style="font-size: 14px; color: #888; font-style: italic;">These videos are hosted on YouTube and belong to their creators.</span>
+            </div>
+        </details>
+    </div>
+
+    <!-- Music Journal tie-in -->
+    <div style="background: #FDF3E3; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">&#128221; ADD A WEEKLY ENTRY TO YOUR MUSIC JOURNAL</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.65;">Open your <strong>Music Journal organizer</strong> and add a new Weekly Entry. For <em>What I learned</em>, write two facts about Beethoven. For <em>A new word</em>, write what crescendo and decrescendo mean. You will reuse these notes in this week's assignment.</div>
+    </div>
+
+    <!-- What you'll do next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 15 Quick Check</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short quiz on Beethoven and expression symbols. You get more than one try.</div></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 15 Assignment: Beethoven's 5th Symphony</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Identify the expression symbols in a short score excerpt and explain how Beethoven uses dynamics to create emotion. Your facilitator will read it and give feedback.</div></div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; LISTEN LIKE A MUSICIAN</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">You can now describe who Beethoven was, read the markings from pp to ff, and tell a crescendo from a decrescendo. Next week you continue with Beethoven and his music. Keep listening for the loud and soft choices that create feeling.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; MUSIC INTERMEDIATE III &middot; Quarter 2 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 15 &middot; Beethoven and Expression Symbols</div>
+    <div style="font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5;">This lesson links to third-party videos used for educational purposes. They remain the property of their creators. Please do not download or redistribute them.</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME ===== -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

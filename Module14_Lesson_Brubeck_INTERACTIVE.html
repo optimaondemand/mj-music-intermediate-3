@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Intermediate III: Lesson 14.1 to 14.2 Dave Brubeck and Cool Jazz</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS — MUSIC in-lesson palette: green + purple ===== */
+    .optima-widget { background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 12px; color: #5A3E8C; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 18px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 16px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D6C8EE; border-radius: 8px; padding: 9px 16px; font-size: 15px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F1ECF9; border-color: #6B4E9E; }
+    .widget-options button.selected { background: #6B4E9E; color: #FFFFFF; border-color: #6B4E9E; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #2E9E6B; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #6B4E9E; color: #6B4E9E; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #F1ECF9; }
+
+    /* ===== Time-signature mini visual ===== */
+    .mi-ts-row { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 0; align-items: stretch; justify-content: center; }
+    .mi-ts-card { background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 4px solid #6B4E9E; border-radius: 10px; padding: 16px 20px; text-align: center; min-width: 200px; }
+    .mi-ts { background: #F1ECF9; border: 1px solid #D6C8EE; border-radius: 10px; padding: 10px 18px; text-align: center; display: inline-block; min-width: 64px; }
+    .mi-ts-num { font-size: 30px; color: #4A2F7A; line-height: 1.05; font-weight: bold; }
+    .mi-ts-bar { height: 2px; background: #4A2F7A; margin: 3px auto; width: 30px; }
+    .mi-ts-label { font-size: 14px; color: #1a2340; margin-top: 8px; }
+    /* beat dots inside a measure */
+    .mi-measure { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px auto 4px auto; border: 2px solid #2E9E6B; border-radius: 8px; padding: 12px 14px; background: #E6F6EE; flex-wrap: wrap; }
+    .mi-beat { width: 30px; height: 30px; border-radius: 50%; background: #2E9E6B; color: #FFFFFF; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mi-beat.purple { background: #6B4E9E; }
+    .mi-measure-label { font-size: 13px; color: #1B6B47; margin-top: 4px; }
+
+    /* ===== Fact card ===== */
+    .mi-fact { background: #F1ECF9; border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+    .mi-fact-line { font-size: 16px; color: #0E1C42; line-height: 1.8; }
+    .mi-fact-label { color: #5A3E8C; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">MUSIC INTERMEDIATE III</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 14</div>
+        <div style="font-size: 12px; color: #666;">Music History</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lessons 14.1 to 14.2</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Dave Brubeck and Cool Jazz</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">About how long</div>
+        <div style="font-size: 16px; color: #0e1c42;">about 40 min</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+    <!-- Title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lessons 14.1 to 14.2</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Dave Brubeck and Cool Jazz</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <!-- LEAD VISUAL: time-signature comparison + beat dots -->
+    <div style="background: #FFFFFF; border-top: 3px solid #6B4E9E; border: 1px solid #D6C8EE; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #5A3E8C; margin-bottom: 12px;">&#127925; THE BIG IDEA &middot; FIVE BEATS INSTEAD OF FOUR</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.6; margin: 0 0 8px 0;">Most songs you know have <strong>four</strong> beats in each measure. Dave Brubeck made a famous piece called "Take Five" with <strong>five</strong> beats in each measure. Compare the two below.</div>
+        <div class="mi-ts-row">
+            <div class="mi-ts-card">
+                <div class="mi-ts">
+                    <div class="mi-ts-num">4</div>
+                    <div class="mi-ts-bar"></div>
+                    <div class="mi-ts-num">4</div>
+                </div>
+                <div class="mi-ts-label"><strong>4/4 time</strong> &middot; the usual</div>
+                <div class="mi-measure">
+                    <div class="mi-beat">1</div>
+                    <div class="mi-beat">2</div>
+                    <div class="mi-beat">3</div>
+                    <div class="mi-beat">4</div>
+                </div>
+                <div class="mi-measure-label">four beats in one measure</div>
+            </div>
+            <div class="mi-ts-card" style="border-top-color: #2E9E6B;">
+                <div class="mi-ts">
+                    <div class="mi-ts-num">5</div>
+                    <div class="mi-ts-bar"></div>
+                    <div class="mi-ts-num">4</div>
+                </div>
+                <div class="mi-ts-label"><strong>5/4 time</strong> &middot; Brubeck's "Take Five"</div>
+                <div class="mi-measure" style="border-color: #6B4E9E; background: #F1ECF9;">
+                    <div class="mi-beat purple">1</div>
+                    <div class="mi-beat purple">2</div>
+                    <div class="mi-beat purple">3</div>
+                    <div class="mi-beat purple">4</div>
+                    <div class="mi-beat purple">5</div>
+                </div>
+                <div class="mi-measure-label" style="color: #5A3E8C;">five beats in one measure</div>
+            </div>
+        </div>
+        <div style="font-size: 15px; color: #666; line-height: 1.55; margin: 6px 0 0 0;">In a time signature, the top number tells how many beats are in each measure. In 5/4 the top number is 5, so you count five.</div>
+    </div>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Who was Dave Brubeck, and what makes 5/4 time special?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.7;">This week you meet <strong>Dave Brubeck</strong>, a jazz pianist known for a relaxed style called <strong>cool jazz</strong> and for writing music in unusual time signatures. You will learn what <strong>5/4 time</strong> means and practice counting five beats in a measure.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> describe who Dave Brubeck was and what cool jazz is.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> explain what 5/4 time means.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> count five beats in a measure.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your Music Journal organizer</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your hands, for clapping and counting</div></div>
+    </div>
+
+    <!-- PART 1: check-in -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9889; PART 1 &middot; LET'S BEGIN</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">Most songs you tap your foot to have four beats in a measure. How do you think it would feel to count to five instead? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Good thinking. Counting in five feels a little uneven at first, and that is part of what makes Brubeck's music interesting.">&#129300; A little tricky</button>
+                <button data-response="Nice. Once you find the steady pulse, counting to five can feel fun and surprising.">&#127908; Fun and different</button>
+                <button data-response="That is okay. By the end of this lesson you will be able to count five beats in a measure on your own.">&#129488; I am not sure yet</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- PART 2: Brubeck + fact card -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127908; PART 2 &middot; WHO WAS DAVE BRUBECK?</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;"><strong>Dave Brubeck</strong> was an American jazz pianist. He played in a relaxed, smooth style known as <strong>cool jazz</strong>, which sounds calmer and more even than the fast, hot jazz of earlier years. Brubeck loved to experiment, and one of his favorite experiments was writing music in <strong>unusual time signatures</strong>.</p>
+
+        <!-- VISUAL: Brubeck fact card -->
+        <div class="mi-fact">
+            <div class="mi-fact-line"><span class="mi-fact-label">Who:</span> Dave Brubeck, an American jazz pianist</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">When:</span> 1920 to 2012</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Style:</span> cool jazz, a calm and smooth kind of jazz</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Known for:</span> "Take Five," a famous piece in 5/4 time</div>
+        </div>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 12px 0 0 0;">His best-known piece is called "Take Five." The title is a clue: the music is in <strong>5/4 time</strong>, so each measure has five beats instead of the usual four.</p>
+    </div>
+
+    <!-- PART 3: 5/4 time + count-along + try it -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128221; PART 3 &middot; WHAT 5/4 TIME MEANS</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">A <strong>time signature</strong> has two numbers. The top number tells how many beats are in each measure. The bottom number tells which note gets one beat. In <strong>5/4</strong>, the top number is 5, so you count <strong>five beats</strong> in every measure.</p>
+
+        <!-- VISUAL: 5/4 measure with five dots -->
+        <div style="text-align: center; margin: 16px 0;">
+            <div class="mi-ts" style="margin-bottom: 4px;">
+                <div class="mi-ts-num">5</div>
+                <div class="mi-ts-bar"></div>
+                <div class="mi-ts-num">4</div>
+            </div>
+            <div class="mi-measure" style="border-color: #6B4E9E; background: #F1ECF9; max-width: 360px;">
+                <div class="mi-beat purple">1</div>
+                <div class="mi-beat purple">2</div>
+                <div class="mi-beat purple">3</div>
+                <div class="mi-beat purple">4</div>
+                <div class="mi-beat purple">5</div>
+            </div>
+            <div class="mi-measure-label" style="color: #5A3E8C;">one measure of 5/4 has five beats</div>
+        </div>
+
+        <!-- Count-along warm-up (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 16px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#128079; COUNT-ALONG WARM-UP (TRY IT OUT LOUD)</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.65;">Tap a steady beat with your hand and count out loud: 1, 2, 3, 4, 5. Then start over at 1. Keep your taps even, like a clock. That is one measure of 5/4. Repeat it three times until counting to five feels steady.</div>
+        </div>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; COOL JAZZ CHECK</div>
+            <div class="widget-question">Pick the best answer for each one. Use the fact card and the beat visual to check your thinking.</div>
+
+            <div class="widget-row" data-correct="1" data-fb="Yes. Dave Brubeck was an American jazz pianist." data-hint="Look at the fact card in Part 2.">
+                <div class="widget-row-prompt">1. Dave Brubeck was a famous...</div>
+                <div class="widget-options">
+                    <button data-choice="0">opera singer</button>
+                    <button data-choice="1">jazz pianist</button>
+                    <button data-choice="2">drummer in a marching band</button>
+                    <button data-choice="3">violin maker</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="2" data-fb="Right. In 5/4 time there are five beats in each measure." data-hint="The top number tells how many beats are in a measure.">
+                <div class="widget-row-prompt">2. How many beats are in each measure of 5/4 time?</div>
+                <div class="widget-options">
+                    <button data-choice="0">three beats</button>
+                    <button data-choice="1">four beats</button>
+                    <button data-choice="2">five beats</button>
+                    <button data-choice="3">two beats</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="3" data-fb="Correct. Brubeck's calm, smooth style is called cool jazz." data-hint="Look at the Style line on the fact card.">
+                <div class="widget-row-prompt">3. The calm, smooth jazz style Brubeck played is called...</div>
+                <div class="widget-options">
+                    <button data-choice="0">rock and roll</button>
+                    <button data-choice="1">classical music</button>
+                    <button data-choice="2">opera</button>
+                    <button data-choice="3">cool jazz</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="0" data-fb="Yes. Brubeck's most famous piece is called &quot;Take Five.&quot;" data-hint="The title is a clue about the number five.">
+                <div class="widget-row-prompt">4. Which famous Brubeck piece is in 5/4 time?</div>
+                <div class="widget-options">
+                    <button data-choice="0">"Take Five"</button>
+                    <button data-choice="1">"Hound Dog"</button>
+                    <button data-choice="2">"Ode to Joy"</button>
+                    <button data-choice="3">"Symphony No. 5"</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Need Help (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#129303; NEED HELP?</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Mixing up 4/4 and 5/4? Just read the top number. In 4/4 you count four. In 5/4 you count five, then start over. Tap a steady beat and count out loud until five feels even. Still stuck? Message your facilitator in your Canvas Inbox.</div>
+        </div>
+
+        <!-- Go Further (purple) -->
+        <details style="background: #FFFFFF; border: 1px solid #D6C8EE; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 17px; color: #0E1C42; cursor: pointer; list-style: none;">
+                <span style="color: #6B4E9E;">&#9654;</span>&nbsp; Go Further: try other unusual counts
+            </summary>
+            <div style="font-size: 17px; color: #1a2340; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFE8F8;">
+                Brubeck also wrote music that counts in groups of seven and nine. Try tapping a steady beat and counting to seven, then starting over. Notice how a different number of beats changes the feel of the music, even when the pulse stays steady.
+            </div>
+        </details>
+    </div>
+
+    <!-- Music Journal tie-in -->
+    <div style="background: #FDF3E3; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">&#128221; ADD A WEEKLY ENTRY TO YOUR MUSIC JOURNAL</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.65;">Open your <strong>Music Journal organizer</strong> and add a new Weekly Entry. For <em>What I learned</em>, write two facts about Dave Brubeck. For <em>A new word</em>, write what 5/4 time means in your own words. You will reuse these notes in this week's reading response.</div>
+    </div>
+
+    <!-- What you'll do next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 14 Quick Check</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short quiz on Dave Brubeck, cool jazz, and 5/4 time. You get more than one try.</div></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 14 Assignment: Dave Brubeck Reading Response</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Write about Brubeck's contribution to jazz and what 5/4 time means. Your facilitator will read it and give feedback.</div></div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; A LOOK AT HISTORY</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">You learned who Dave Brubeck was, what cool jazz sounds like, and why 5/4 time means counting five beats in a measure. Keep counting to five whenever you want to feel a different kind of rhythm.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; MUSIC INTERMEDIATE III &middot; Quarter 2 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lessons 14.1 to 14.2 &middot; Dave Brubeck and Cool Jazz</div>
+    <div style="font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5;">"Take Five" is named here as a song title only. Please support musicians by listening through legal music services.</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME ===== -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

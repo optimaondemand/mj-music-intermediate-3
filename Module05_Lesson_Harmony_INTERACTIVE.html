@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Intermediate III: Lesson 5.1 to 5.4 Harmony</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS — MUSIC in-lesson palette: green + purple ===== */
+    .optima-widget { background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 12px; color: #5A3E8C; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 18px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 16px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D6C8EE; border-radius: 8px; padding: 9px 16px; font-size: 15px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F1ECF9; border-color: #6B4E9E; }
+    .widget-options button.selected { background: #6B4E9E; color: #FFFFFF; border-color: #6B4E9E; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #2E9E6B; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #6B4E9E; color: #6B4E9E; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #F1ECF9; }
+
+    /* ===== Video embed (responsive 16:9) ===== */
+    .mi-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 12px 0 4px 0; border: 2px solid #6B4E9E; }
+    .mi-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .mi-video-credit { font-size: 12px; color: #888; font-style: italic; margin: 0 0 14px 2px; }
+
+    /* ===== Harmony vs melody visual ===== */
+    .mi-hv-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+    .mi-hv { flex: 1 1 240px; min-width: 240px; background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 10px; padding: 14px 16px; }
+    .mi-hv-title { font-size: 16px; color: #0E1C42; margin-bottom: 10px; text-align: center; }
+    .mi-hv-cap { text-align: center; font-size: 13px; margin-top: 6px; }
+    .mi-dot { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+
+    /* ===== Choir voice parts visual ===== */
+    .mi-voice-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 16px 0; }
+    .mi-voice { background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 4px solid #2E9E6B; border-radius: 10px; padding: 12px 16px; text-align: center; min-width: 110px; }
+    .mi-voice-name { font-size: 16px; color: #0E1C42; }
+    .mi-voice-sub { font-size: 12px; color: #5A3E8C; margin-top: 2px; }
+    .mi-voice-arrow { font-size: 24px; color: #6B4E9E; }
+    .mi-voice-low { background: #6B4E9E; color: #FFFFFF; border-radius: 10px; padding: 14px 20px; text-align: center; min-width: 110px; }
+    .mi-voice-low-name { font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">MUSIC INTERMEDIATE III</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 5</div>
+        <div style="font-size: 12px; color: #666;">Harmony</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lessons 5.1 to 5.4</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Singing in Harmony</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">About how long</div>
+        <div style="font-size: 16px; color: #0e1c42;">about 45 min</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+    <!-- Title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lessons 5.1 to 5.4</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Harmony</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">What happens when notes stack up at the same time?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.7;">Last week you studied melody, the tune that moves through time. This week you study <strong>harmony</strong>. The word comes from the Greek <em>harmonia</em>, meaning "agreement." Harmony is what happens when two or more different notes sound at the same time and blend together.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> explain what harmony is.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> tell the difference between melody, unison, and harmony.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> sing or play a harmony line and explain what I did.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">4</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> name the four voice parts of a choir, from highest to lowest.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Headphones or speakers</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your Music Journal organizer, and your singing voice</div></div>
+    </div>
+
+    <!-- PART 1: check-in -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9889; PART 1 &middot; LET'S BEGIN</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">Have you ever sung or played along with someone, each on a different note? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Then you have made harmony. Harmony is two or more different notes blending at the same time.">&#127908; Yes, in a group or choir</button>
+                <button data-response="Singing the exact same note together is called unison. Harmony is when the notes are different but still blend.">&#127925; We sang the same notes</button>
+                <button data-response="That is okay. By the end of this lesson you will know what harmony is and try making some yourself.">&#129300; Not yet</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- PART 2: what is harmony + visual + video -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127926; PART 2 &middot; WHAT IS HARMONY?</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">A <strong>melody</strong> moves through time, like a line you read from left to right. <strong>Harmony</strong> is different: it stacks notes up at the same moment so they blend. Musicians say melody is the <em>horizontal</em> part of music and harmony is the <em>vertical</em> part.</p>
+
+        <!-- VISUAL: melody (horizontal) vs harmony (vertical) -->
+        <div class="mi-hv-row">
+            <div class="mi-hv" style="border-top: 4px solid #2E9E6B;">
+                <div class="mi-hv-title"><strong>Melody</strong> (horizontal)</div>
+                <div style="display: flex; align-items: flex-end; gap: 12px; height: 80px; border-bottom: 2px solid #D0D9E8; padding: 0 4px 6px 4px;">
+                    <span class="mi-dot" style="background:#2E9E6B; margin-bottom: 6px;"></span>
+                    <span class="mi-dot" style="background:#2E9E6B; margin-bottom: 30px;"></span>
+                    <span class="mi-dot" style="background:#2E9E6B; margin-bottom: 50px;"></span>
+                    <span class="mi-dot" style="background:#2E9E6B; margin-bottom: 24px;"></span>
+                    <span class="mi-dot" style="background:#2E9E6B; margin-bottom: 12px;"></span>
+                </div>
+                <div class="mi-hv-cap" style="color:#2E9E6B;">one note after another &#8594; time</div>
+            </div>
+            <div class="mi-hv" style="border-top: 4px solid #6B4E9E;">
+                <div class="mi-hv-title"><strong>Harmony</strong> (vertical)</div>
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 80px;">
+                    <span class="mi-dot" style="background:#6B4E9E;"></span>
+                    <span class="mi-dot" style="background:#6B4E9E;"></span>
+                    <span class="mi-dot" style="background:#6B4E9E;"></span>
+                </div>
+                <div class="mi-hv-cap" style="color:#6B4E9E;">notes stacked at one moment, blending</div>
+            </div>
+        </div>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 10px 0 0 0;">Watch this video to hear how harmony fills out the sound.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/TNPvE8MNqe0" title="Harmony" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=TNPvE8MNqe0" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+    </div>
+
+    <!-- PART 3: singing in harmony + video + try it -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127908; PART 3 &middot; SINGING IN HARMONY</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">Singing in <strong>unison</strong> means everyone sings the exact same note. Singing in <strong>harmony</strong> means singers hold different notes that blend together. Watch these tips for harmonizing with another person.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/UZNO13xKAPY" title="Tips for singing in harmony" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=UZNO13xKAPY" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; HARMONY CHECK</div>
+            <div class="widget-question">Pick the best answer for each one.</div>
+
+            <div class="widget-row" data-correct="3" data-fb="Yes. Harmony is two or more different notes that blend at the same time." data-hint="Think about notes stacked up, not one at a time.">
+                <div class="widget-row-prompt">1. What is harmony?</div>
+                <div class="widget-options">
+                    <button data-choice="0">The steady beat</button>
+                    <button data-choice="1">The tune you hum</button>
+                    <button data-choice="2">How loud the music is</button>
+                    <button data-choice="3">Two or more different notes blending together</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Right. Melody is the horizontal line through time; harmony is the vertical stack at one moment." data-hint="Think about a line you read across versus notes stacked up.">
+                <div class="widget-row-prompt">2. Melody is the ___ part of music, and harmony is the ___ part.</div>
+                <div class="widget-options">
+                    <button data-choice="0">vertical ... horizontal</button>
+                    <button data-choice="1">horizontal ... vertical</button>
+                    <button data-choice="2">loud ... soft</button>
+                    <button data-choice="3">fast ... slow</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="2" data-fb="Yes. Singing the exact same note together is called unison." data-hint="It means everyone on the same note.">
+                <div class="widget-row-prompt">3. Singing the exact same note together is called...</div>
+                <div class="widget-options">
+                    <button data-choice="0">harmony</button>
+                    <button data-choice="1">rhythm</button>
+                    <button data-choice="2">unison</button>
+                    <button data-choice="3">tempo</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="0" data-fb="Correct. Harmonia means agreement or concord, because the notes agree and blend." data-hint="It is a Greek word about sounds agreeing.">
+                <div class="widget-row-prompt">4. The Greek word harmonia means...</div>
+                <div class="widget-options">
+                    <button data-choice="0">agreement or concord</button>
+                    <button data-choice="1">loud and fast</button>
+                    <button data-choice="2">a single note</button>
+                    <button data-choice="3">a steady beat</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Need Help (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#129303; NEED HELP?</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Hard to hear harmony? Sing one steady note and hold it. Ask someone at home to sing a different note with you, or play a note on an app while you sing another. When two different notes sound good together, that is harmony. Still stuck? Message your facilitator in your Canvas Inbox.</div>
+        </div>
+
+        <!-- Go Further (purple) -->
+        <details style="background: #FFFFFF; border: 1px solid #D6C8EE; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 17px; color: #0E1C42; cursor: pointer; list-style: none;">
+                <span style="color: #6B4E9E;">&#9654;</span>&nbsp; Go Further: harmony with only voices
+            </summary>
+            <div style="font-size: 17px; color: #1a2340; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFE8F8;">
+                Hear a group create rich harmony using only their voices:<br />
+                <a href="https://www.youtube.com/watch?v=-OX1FyfZHWM" target="_blank" rel="noopener" style="color: #6B4E9E;">&#9654; A cappella harmony example</a><br />
+                <span style="font-size: 14px; color: #888; font-style: italic;">This video is hosted on YouTube and belongs to its creator.</span>
+            </div>
+        </details>
+    </div>
+
+    <!-- PART 4: choir voice parts -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127908; PART 4 &middot; MEET THE CHOIR: FOUR VOICE PARTS</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">Voices blend in harmony too, just like instruments. A mixed choir blends four voice parts, from highest to lowest.</p>
+
+        <!-- VISUAL: four voice parts, highest to lowest -->
+        <div class="mi-voice-row">
+            <div class="mi-voice"><div class="mi-voice-name"><strong>Soprano</strong></div><div class="mi-voice-sub">highest voice</div></div>
+            <span class="mi-voice-arrow">&#10142;</span>
+            <div class="mi-voice"><div class="mi-voice-name"><strong>Alto</strong></div><div class="mi-voice-sub">a little lower</div></div>
+            <span class="mi-voice-arrow">&#10142;</span>
+            <div class="mi-voice"><div class="mi-voice-name"><strong>Tenor</strong></div><div class="mi-voice-sub">higher male voice</div></div>
+            <span class="mi-voice-arrow">&#10142;</span>
+            <div class="mi-voice-low"><div class="mi-voice-low-name"><strong>Bass</strong></div><div style="font-size: 12px; color: #E6D8FA; margin-top: 2px;">lowest voice</div></div>
+        </div>
+        <p style="font-size: 15px; color: #5A3E8C; line-height: 1.6; margin: 6px 0 0 0; text-align: center; font-style: italic;">Soprano and alto are usually sung by higher voices; tenor and bass are usually sung by lower voices. Together, the four parts blend into a fuller sound, the same way the string family blends four sizes of instrument.</p>
+
+        <div class="optima-widget ow-reflect" style="margin-top: 16px;">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">Which voice part do you think you would sing, or which do you hear most in your favorite songs? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Sopranos carry the highest melody in many choirs, often the tune you hum along with.">&#127908; Soprano</button>
+                <button data-response="Altos blend just under the soprano line and often hold a harmony part.">&#127925; Alto</button>
+                <button data-response="Tenors are the higher male voice part, often carrying melody in a choir's upper-middle range.">&#127926; Tenor</button>
+                <button data-response="Basses anchor the choir with the lowest notes, the same way a double bass anchors an orchestra.">&#127911; Bass</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- Music Journal tie-in -->
+    <div style="background: #FDF3E3; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">&#128221; ADD A WEEKLY ENTRY TO YOUR MUSIC JOURNAL</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.65;">Open your <strong>Music Journal organizer</strong> and fill in this week's Weekly Entry. For <em>What I learned</em>, explain harmony in your own words. For <em>A new word</em>, write the difference between unison and harmony, and name the four choir voice parts from highest to lowest.</div>
+    </div>
+
+    <!-- What you'll do next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 5 Quick Check</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short quiz about harmony and unison. You get more than one try.</div></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 5 Assignment: Harmony Recording</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Sing or hum a harmony line and explain what harmony means. Your facilitator will listen and give feedback.</div></div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; FULLER SOUND</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">You now know how harmony stacks notes to make a fuller sound. Next week you study expressive qualities more deeply: how dynamics and articulation shape feeling. Keep listening for the harmony underneath your favorite melodies.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; MUSIC INTERMEDIATE III &middot; Quarter 1 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lessons 5.1 to 5.4 &middot; Harmony</div>
+    <div style="font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5;">This lesson links to third-party videos used for educational purposes. They remain the property of their creators. Please do not download or redistribute them.</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME ===== -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

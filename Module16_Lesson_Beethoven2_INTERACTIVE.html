@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Intermediate III: Lesson 16 Beethoven and the Ode to Joy</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS — MUSIC in-lesson palette: green + purple ===== */
+    .optima-widget { background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 12px; color: #5A3E8C; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 18px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 16px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D6C8EE; border-radius: 8px; padding: 9px 16px; font-size: 15px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F1ECF9; border-color: #6B4E9E; }
+    .widget-options button.selected { background: #6B4E9E; color: #FFFFFF; border-color: #6B4E9E; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #2E9E6B; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #6B4E9E; color: #6B4E9E; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #F1ECF9; }
+
+    /* ===== Video embed (responsive 16:9) ===== */
+    .mi-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 12px 0 4px 0; border: 2px solid #6B4E9E; }
+    .mi-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .mi-video-credit { font-size: 12px; color: #888; font-style: italic; margin: 0 0 14px 2px; }
+
+    /* ===== Roots of Rock and Roll visual ===== */
+    .mi-roots { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 16px 0; }
+    .mi-root { background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 4px solid #2E9E6B; border-radius: 10px; padding: 12px 16px; text-align: center; min-width: 110px; }
+    .mi-root-name { font-size: 16px; color: #0E1C42; }
+    .mi-root-sub { font-size: 12px; color: #5A3E8C; margin-top: 2px; }
+    .mi-arrow { font-size: 24px; color: #6B4E9E; }
+    .mi-rocknroll { background: #6B4E9E; color: #FFFFFF; border-radius: 10px; padding: 14px 20px; text-align: center; min-width: 150px; }
+    .mi-rocknroll-name { font-size: 18px; }
+
+    /* ===== Fact card ===== */
+    .mi-fact { background: #F1ECF9; border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+    .mi-fact-line { font-size: 16px; color: #0E1C42; line-height: 1.8; }
+    .mi-fact-label { color: #5A3E8C; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">MUSIC INTERMEDIATE III</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 16</div>
+        <div style="font-size: 12px; color: #666;">Beethoven, Part 2</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Beethoven and Ode to Joy</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Symphony No. 9 and Expression Symbols</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">About how long</div>
+        <div style="font-size: 16px; color: #0e1c42;">about 30 min</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+    <!-- Title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Module 16</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Beethoven and the "Ode to Joy"</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <!-- CORE VISUAL: lead with fact card + expression symbol recap -->
+    <div style="margin-bottom: 20px;">
+        <!-- Symphony No. 9 / Ode to Joy fact card -->
+        <div class="mi-fact">
+            <div style="font-size: 12px; color: #5A3E8C; margin-bottom: 8px;">&#127925; SYMPHONY No. 9 &middot; "ODE TO JOY"</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Composer:</span> Ludwig van Beethoven (1770 to 1827)</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Work:</span> Symphony No. 9, finished in 1824</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Famous melody:</span> the "Ode to Joy," found in the final movement</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Why it matters:</span> Beethoven wrote it after he had lost most of his hearing; it is one of the most loved melodies in the world</div>
+            <div class="mi-fact-line"><span class="mi-fact-label">Good to know:</span> the melody is simple and steady, which makes it a great tune to perform</div>
+        </div>
+
+        <!-- Expression symbol recap (pp to ff) drawn as a card row -->
+        <div style="background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 4px solid #2E9E6B; border-radius: 10px; padding: 16px 20px; margin: 14px 0;">
+            <div style="font-size: 12px; color: #5A3E8C; margin-bottom: 12px;">&#128266; QUICK RECAP &middot; EXPRESSION SYMBOLS (SOFT TO LOUD)</div>
+            <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px;">
+                <div style="flex: 1; min-width: 90px; background: #F1ECF9; border-radius: 8px; padding: 10px; text-align: center;"><div style="font-size: 20px; color: #6B4E9E; font-style: italic;">pp</div><div style="font-size: 12px; color: #1a2340; margin-top: 4px;">very soft</div></div>
+                <div style="flex: 1; min-width: 90px; background: #ECEEF8; border-radius: 8px; padding: 10px; text-align: center;"><div style="font-size: 20px; color: #6B4E9E; font-style: italic;">p</div><div style="font-size: 12px; color: #1a2340; margin-top: 4px;">soft</div></div>
+                <div style="flex: 1; min-width: 90px; background: #E9F1F2; border-radius: 8px; padding: 10px; text-align: center;"><div style="font-size: 20px; color: #2E9E6B; font-style: italic;">mp</div><div style="font-size: 12px; color: #1a2340; margin-top: 4px;">medium soft</div></div>
+                <div style="flex: 1; min-width: 90px; background: #E6F6EE; border-radius: 8px; padding: 10px; text-align: center;"><div style="font-size: 20px; color: #2E9E6B; font-style: italic;">mf</div><div style="font-size: 12px; color: #1a2340; margin-top: 4px;">medium loud</div></div>
+                <div style="flex: 1; min-width: 90px; background: #DAEFE3; border-radius: 8px; padding: 10px; text-align: center;"><div style="font-size: 20px; color: #1B6B47; font-style: italic;">f</div><div style="font-size: 12px; color: #1a2340; margin-top: 4px;">loud</div></div>
+                <div style="flex: 1; min-width: 90px; background: #CDE9D6; border-radius: 8px; padding: 10px; text-align: center;"><div style="font-size: 20px; color: #1B6B47; font-style: italic;">ff</div><div style="font-size: 12px; color: #1a2340; margin-top: 4px;">very loud</div></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+                <div style="flex: 1; min-width: 140px; background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 8px; padding: 10px; text-align: center;"><div style="font-size: 16px; color: #6B4E9E;">&lt; crescendo</div><div style="font-size: 12px; color: #1a2340; margin-top: 4px;">get louder</div></div>
+                <div style="flex: 1; min-width: 140px; background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 8px; padding: 10px; text-align: center;"><div style="font-size: 16px; color: #2E9E6B;">&gt; decrescendo</div><div style="font-size: 12px; color: #1a2340; margin-top: 4px;">get softer</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">How can the "Ode to Joy" melody and a few expression symbols help you perform with feeling?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.7;">This week you meet Beethoven again. His <strong>Symphony No. 9</strong> holds the famous <strong>"Ode to Joy"</strong> melody. You will review the symbols that tell musicians how loud or soft to play, then perform "Ode to Joy" yourself.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> describe Beethoven's Symphony No. 9 and the "Ode to Joy" melody.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> identify expression symbols from pp to ff and the crescendo and decrescendo signs.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> perform "Ode to Joy" with attention to dynamics.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Headphones or speakers</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your voice, or a keyboard, recorder, or music app</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your Music Journal organizer</div></div>
+    </div>
+
+    <!-- PART 1: check-in (ow-reflect) -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9889; PART 1 &middot; LET'S BEGIN</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">Have you heard the "Ode to Joy" melody before? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Great. This week you will learn where it comes from and perform it yourself.">&#127925; Yes, I know it</button>
+                <button data-response="Perfect. It is one of the most famous melodies in the world, and you will soon perform it.">&#129300; Maybe, it sounds familiar</button>
+                <button data-response="That is okay. By the end of this lesson you will know the tune well enough to perform it.">&#127908; Not sure</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- PART 2: Beethoven works and impact + video -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; BEETHOVEN AND HIS MUSIC</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">Beethoven wrote some of the most powerful music ever heard. His <strong>Symphony No. 9</strong> ends with the joyful "Ode to Joy" melody. Watch this video about his works and why they still matter.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/bYIBcgFLwfg" title="Beethoven works and impact" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=bYIBcgFLwfg" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+    </div>
+
+    <!-- PART 3: Symphony No. 9 listening + video + symbols recap text -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127925; PART 3 &middot; LISTENING TO SYMPHONY No. 9</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">Listen for the "Ode to Joy" melody. Notice how it starts quietly and grows. That growing and shrinking is made with the <strong>expression symbols</strong> in your recap above: a <strong>crescendo</strong> gets louder, a <strong>decrescendo</strong> gets softer.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/3itgsm-vUAE" title="Beethoven Symphony No. 9" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=3itgsm-vUAE" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 12px 0 0 0;">As you get ready to perform, remember what each symbol asks of you. Soft symbols (<strong>pp</strong> and <strong>p</strong>) mean play gently. Loud symbols (<strong>f</strong> and <strong>ff</strong>) mean play with strength. A <strong>quarter note</strong> gets 1 beat, a <strong>half note</strong> gets 2 beats, and a <strong>whole note</strong> gets 4 beats.</p>
+
+        <!-- ow-select: EXACTLY 4 rows, correct indices 1, 2, 0, 3 -->
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; SYMBOLS AND BEETHOVEN CHECK</div>
+            <div class="widget-question">Pick the best answer for each one.</div>
+
+            <div class="widget-row" data-correct="1" data-fb="Yes. The famous Ode to Joy melody is in Beethoven's Symphony No. 9." data-hint="Think about the fact card at the top.">
+                <div class="widget-row-prompt">1. The "Ode to Joy" melody is found in...</div>
+                <div class="widget-options">
+                    <button data-choice="0">a pop song from last year</button>
+                    <button data-choice="1">Beethoven's Symphony No. 9</button>
+                    <button data-choice="2">a jazz tune</button>
+                    <button data-choice="3">a folk dance</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="2" data-fb="Right. ff (fortissimo) means very loud." data-hint="Look at the loudest card in the recap.">
+                <div class="widget-row-prompt">2. Which symbol means very loud?</div>
+                <div class="widget-options">
+                    <button data-choice="0">pp</button>
+                    <button data-choice="1">mp</button>
+                    <button data-choice="2">ff</button>
+                    <button data-choice="3">p</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="0" data-fb="Correct. A crescendo means the music gets gradually louder." data-hint="Look at the two long-sign cards in the recap.">
+                <div class="widget-row-prompt">3. A crescendo tells you to...</div>
+                <div class="widget-options">
+                    <button data-choice="0">get gradually louder</button>
+                    <button data-choice="1">get gradually softer</button>
+                    <button data-choice="2">stop playing</button>
+                    <button data-choice="3">play faster</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="3" data-fb="Yes. A half note is held for 2 beats." data-hint="A quarter note is 1 beat; a half note is longer.">
+                <div class="widget-row-prompt">4. How many beats does a half note get?</div>
+                <div class="widget-options">
+                    <button data-choice="0">no beats</button>
+                    <button data-choice="1">half of one beat</button>
+                    <button data-choice="2">4 beats</button>
+                    <button data-choice="3">2 beats</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Need Help (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#129303; NEED HELP?</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Not sure how to start the "Ode to Joy" tune? Hum along with the Symphony No. 9 video until the melody feels easy, then try it on your own. Use the symbol recap to plan where to play soft and where to play loud. Still stuck? Message your facilitator in your Canvas Inbox.</div>
+        </div>
+
+        <!-- Go Further (purple) — LINK only, NWEVKyEwi4A -->
+        <details style="background: #FFFFFF; border: 1px solid #D6C8EE; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 17px; color: #0E1C42; cursor: pointer; list-style: none;">
+                <span style="color: #6B4E9E;">&#9654;</span>&nbsp; Go Further: more on Beethoven
+            </summary>
+            <div style="font-size: 17px; color: #1a2340; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFE8F8;">
+                Want to hear more from Beethoven?<br />
+                <a href="https://www.youtube.com/watch?v=NWEVKyEwi4A" target="_blank" rel="noopener" style="color: #6B4E9E;">&#9654; More Beethoven</a><br />
+                <span style="font-size: 14px; color: #888; font-style: italic;">This video is hosted on YouTube and belongs to its creator.</span>
+            </div>
+        </details>
+    </div>
+
+    <!-- Music Journal tie-in -->
+    <div style="background: #FDF3E3; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">&#128221; ADD A WEEKLY ENTRY TO YOUR MUSIC JOURNAL</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.65;">Open your <strong>Music Journal organizer</strong> and add a new Weekly Entry. For <em>What I learned</em>, write one fact about Beethoven's Symphony No. 9. For <em>A new word</em>, name one expression symbol and what it means. You will use these notes as you perform "Ode to Joy."</div>
+    </div>
+
+    <!-- What you'll do next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Symbol Identification Quiz</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Name music symbols and what they mean. You get more than one try.</div></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Ode to Joy Performance</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Record yourself performing the melody with the right dynamics. Your facilitator will listen and give feedback.</div></div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; KEEP GOING</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">You met Beethoven's Symphony No. 9, reviewed the expression symbols, and got ready to perform "Ode to Joy." Take your time and try the melody a few times before you record. Performing well takes perseverance, and every try makes you better.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; MUSIC INTERMEDIATE III &middot; Quarter 2 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Module 16 &middot; Beethoven and the Ode to Joy</div>
+    <div style="font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5;">This lesson links to third-party videos used for educational purposes. They remain the property of their creators. Please do not download or redistribute them.</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME ===== -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

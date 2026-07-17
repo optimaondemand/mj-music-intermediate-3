@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Intermediate III: Lesson 9 Quarter 1 Review</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS — MUSIC in-lesson palette: green + purple ===== */
+    .optima-widget { background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 12px; color: #5A3E8C; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 18px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 16px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D6C8EE; border-radius: 8px; padding: 9px 16px; font-size: 15px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F1ECF9; border-color: #6B4E9E; }
+    .widget-options button.selected { background: #6B4E9E; color: #FFFFFF; border-color: #6B4E9E; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #2E9E6B; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #6B4E9E; color: #6B4E9E; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #F1ECF9; }
+
+    /* ===== Video embed (responsive 16:9) ===== */
+    .mi-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 12px 0 4px 0; border: 2px solid #6B4E9E; }
+    .mi-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .mi-video-credit { font-size: 12px; color: #888; font-style: italic; margin: 0 0 14px 2px; }
+
+    /* ===== Five-parameters visual (green + purple) ===== */
+    .mi-param-grid { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+    .mi-param { flex: 1 1 165px; min-width: 165px; background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 10px; padding: 14px 16px; }
+    .mi-param-icon { font-size: 30px; line-height: 1; margin-bottom: 8px; }
+    .mi-param-name { font-size: 17px; color: #0E1C42; margin-bottom: 4px; }
+    .mi-param-def { font-size: 14px; color: #1a2340; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">MUSIC INTERMEDIATE III</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 9</div>
+        <div style="font-size: 12px; color: #666;">Quarter 1 Review</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 9</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Quarter 1 Review</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">About how long</div>
+        <div style="font-size: 16px; color: #0e1c42;">about 30 min</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+    <!-- Title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 9</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Quarter 1 Review</div>
+        <div style="font-size: 16px; color: #666;">Review Lesson</div>
+    </div>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; THIS WEEK'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">You made it to the end of Quarter 1. Let's pull it all together.</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.7;">This is a review week. There is no new topic and no new assignment. Instead, you will look back at everything you learned in Quarter 1, refresh the big ideas, and get ready for a short quiz. Take your time and enjoy seeing how much you now know.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS REVIEW YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> name and describe the five parameters of music.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> recall the key ideas about rhythm, melody, harmony, tone, and expressive qualities.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> feel ready for the Quarter 1 Quiz.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your Music Journal organizer (your Weekly Entries from Quarter 1)</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">A computer or tablet</div></div>
+    </div>
+
+    <!-- PART 1: the five parameters recap (LEAD VISUAL) -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127932; PART 1 &middot; THE FIVE PARAMETERS, ALL TOGETHER</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">All quarter you studied the five building blocks of music. Here they are again on one page. Read each card and say its name and example out loud.</p>
+
+        <!-- VISUAL: the five parameters recap -->
+        <div class="mi-param-grid">
+            <div class="mi-param" style="border-top: 4px solid #2E9E6B;">
+                <div class="mi-param-icon">&#129345;</div>
+                <div class="mi-param-name"><strong>Rhythm</strong></div>
+                <div class="mi-param-def">The pattern of long and short sounds over a steady beat. Remember: the beat is the steady pulse, and the rhythm is the pattern on top of it.</div>
+            </div>
+            <div class="mi-param" style="border-top: 4px solid #6B4E9E;">
+                <div class="mi-param-icon">&#127925;</div>
+                <div class="mi-param-name"><strong>Melody</strong></div>
+                <div class="mi-param-def">The tune you can hum or sing, made of pitches that move up and down. The shape of that movement is called the contour.</div>
+            </div>
+            <div class="mi-param" style="border-top: 4px solid #2E9E6B;">
+                <div class="mi-param-icon">&#127926;</div>
+                <div class="mi-param-name"><strong>Harmony</strong></div>
+                <div class="mi-param-def">Two or more different notes played at the same time that blend together. When everyone plays the same note, that is unison, not harmony.</div>
+            </div>
+            <div class="mi-param" style="border-top: 4px solid #6B4E9E;">
+                <div class="mi-param-icon">&#127930;</div>
+                <div class="mi-param-name"><strong>Tone</strong></div>
+                <div class="mi-param-def">The special sound, or color, of an instrument or voice. The musical alphabet (A B C D E F G) names the tones we read and play.</div>
+            </div>
+            <div class="mi-param" style="border-top: 4px solid #2E9E6B;">
+                <div class="mi-param-icon">&#127917;</div>
+                <div class="mi-param-name"><strong>Expressive qualities</strong></div>
+                <div class="mi-param-def">The choices that give music feeling: dynamics from pp to ff, and articulation like legato (smooth) and staccato (short).</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PART 2: quick recap of Q1 concepts -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE BIG IDEAS FROM QUARTER 1</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 14px 0;">Here is a short refresher on the most important ideas from each module this quarter.</p>
+
+        <div style="background: #F6F3FB; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 14px 18px; margin-bottom: 12px;">
+            <div style="font-size: 17px; color: #0e1c42; margin-bottom: 4px;"><strong>&#129345; Rhythm</strong></div>
+            <div style="font-size: 16px; color: #1a2340; line-height: 1.6;">The <strong>beat</strong> is the steady pulse you can tap. The <strong>rhythm</strong> is the pattern of long and short sounds on top of it. <strong>Note values</strong> tell you how long a note lasts, like whole, half, and quarter notes. A <strong>time signature</strong> tells you how many beats are in each measure.</div>
+        </div>
+
+        <div style="background: #EFF8F3; border-left: 4px solid #2E9E6B; border-radius: 6px; padding: 14px 18px; margin-bottom: 12px;">
+            <div style="font-size: 17px; color: #0e1c42; margin-bottom: 4px;"><strong>&#127925; Melody</strong></div>
+            <div style="font-size: 16px; color: #1a2340; line-height: 1.6;"><strong>Pitch</strong> is how high or low a note sounds. A melody is a line of pitches, and the <strong>contour</strong> is the shape that line makes as it moves up and down.</div>
+        </div>
+
+        <div style="background: #F6F3FB; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 14px 18px; margin-bottom: 12px;">
+            <div style="font-size: 17px; color: #0e1c42; margin-bottom: 4px;"><strong>&#127926; Harmony</strong></div>
+            <div style="font-size: 16px; color: #1a2340; line-height: 1.6;"><strong>Harmony</strong> is two or more different notes sounding together. This is different from <strong>unison</strong>, which is when everyone sings or plays the exact same note at the same time.</div>
+        </div>
+
+        <div style="background: #EFF8F3; border-left: 4px solid #2E9E6B; border-radius: 6px; padding: 14px 18px; margin-bottom: 12px;">
+            <div style="font-size: 17px; color: #0e1c42; margin-bottom: 4px;"><strong>&#127930; Tone</strong></div>
+            <div style="font-size: 16px; color: #1a2340; line-height: 1.6;">The word <strong>tone</strong> has three meanings in music: (1) the color or quality of a sound, (2) a single musical note, and (3) the distance of a whole step between two notes. The <strong>musical alphabet</strong> uses the letters A through G to name the tones.</div>
+        </div>
+
+        <div style="background: #F6F3FB; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 14px 18px; margin-bottom: 12px;">
+            <div style="font-size: 17px; color: #0e1c42; margin-bottom: 4px;"><strong>&#127917; Expressive qualities</strong></div>
+            <div style="font-size: 16px; color: #1a2340; line-height: 1.6;"><strong>Dynamics</strong> are how loud or soft, marked from pp (very soft) to ff (very loud). <strong>Articulation</strong> is how the notes are played: <strong>legato</strong> means smooth and connected, and <strong>staccato</strong> means short and separated.</div>
+        </div>
+
+        <div style="background: #EFF8F3; border-left: 4px solid #2E9E6B; border-radius: 6px; padding: 14px 18px;">
+            <div style="font-size: 17px; color: #0e1c42; margin-bottom: 4px;"><strong>&#127908; Music history: the roots of Rock and Roll</strong></div>
+            <div style="font-size: 16px; color: #1a2340; line-height: 1.6;">You learned that Rock and Roll grew out of earlier American music styles like blues, gospel, and country. <strong>Elvis Presley</strong> became one of its most famous performers and helped make the style popular around the world.</div>
+        </div>
+    </div>
+
+    <!-- PART 3: try it (evaluative ow-select) -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9999;&#65039; PART 3 &middot; REVIEW CHECK</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">Think about each one first, then choose the best answer. Use the cards and refreshers above to check your thinking.</p>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; QUARTER 1 REVIEW</div>
+            <div class="widget-question">Pick the best answer for each one.</div>
+
+            <div class="widget-row" data-correct="0" data-fb="Yes. The pattern of long and short sounds over a steady beat is rhythm." data-hint="It is the part you can clap.">
+                <div class="widget-row-prompt">1. The pattern of long and short sounds over a steady beat is...</div>
+                <div class="widget-options">
+                    <button data-choice="0">Rhythm</button>
+                    <button data-choice="1">Melody</button>
+                    <button data-choice="2">Harmony</button>
+                    <button data-choice="3">Tone</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="3" data-fb="Right. Two or more different notes sounding together is harmony." data-hint="Think of notes stacked together, not the same note by everyone.">
+                <div class="widget-row-prompt">2. Two or more different notes played together that blend is...</div>
+                <div class="widget-options">
+                    <button data-choice="0">Unison</button>
+                    <button data-choice="1">Rhythm</button>
+                    <button data-choice="2">Pitch</button>
+                    <button data-choice="3">Harmony</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Yes. Dynamics describe how loud or soft the music is, from pp to ff." data-hint="Think about the pp to ff markings.">
+                <div class="widget-row-prompt">3. Which expressive quality describes how loud or soft the music is?</div>
+                <div class="widget-options">
+                    <button data-choice="0">Articulation</button>
+                    <button data-choice="1">Dynamics</button>
+                    <button data-choice="2">Contour</button>
+                    <button data-choice="3">Tempo</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="2" data-fb="Correct. The letters A B C D E F G are the musical alphabet, which names the tones." data-hint="It is the set of letters you use to name notes.">
+                <div class="widget-row-prompt">4. The letters A B C D E F G that name the notes are called the...</div>
+                <div class="widget-options">
+                    <button data-choice="0">time signature</button>
+                    <button data-choice="1">contour</button>
+                    <button data-choice="2">musical alphabet</button>
+                    <button data-choice="3">harmony</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Need Help (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#129303; NEED HELP?</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Forgot one of the big ideas? Read the matching card or refresher above, then say it out loud in your own words. If you are still unsure about a concept before the quiz, message your facilitator in your Canvas Inbox and name the one you want to review.</div>
+        </div>
+    </div>
+
+    <!-- PART 4: reflective check-in (ow-reflect) -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9889; PART 4 &middot; LOOK BACK ON YOUR QUARTER</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">Looking back at all of Quarter 1, which parameter do you feel most confident about now? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Rhythm is a strong place to feel confident. You can hear the beat and clap the pattern. Keep that skill sharp for next quarter.">&#129345; Rhythm</button>
+                <button data-response="Melody is a great strength. You can follow the tune and its contour up and down. That will help you read music next quarter.">&#127925; Melody and harmony</button>
+                <button data-response="Knowing tone and the musical alphabet is a real foundation. You will use those letter names a lot when you read notes next quarter.">&#127930; Tone and the musical alphabet</button>
+                <button data-response="Hearing expressive qualities is a sign of careful listening. You notice how loud, soft, smooth, or short the music is. That is what musicians do.">&#127917; Expressive qualities</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Go Further (purple) -->
+        <details style="background: #FFFFFF; border: 1px solid #D6C8EE; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 17px; color: #0E1C42; cursor: pointer; list-style: none;">
+                <span style="color: #6B4E9E;">&#9654;</span>&nbsp; Go Further: a five-parameter listen
+            </summary>
+            <div style="font-size: 17px; color: #1a2340; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFE8F8;">
+                Play any song you like and listen five times. Each time, follow only one parameter: the rhythm, then the melody, then the harmony, then the tone of the instruments, then the expressive qualities. Doing all five is a great way to show yourself how much you grew this quarter.
+            </div>
+        </details>
+    </div>
+
+    <!-- Music Journal tie-in -->
+    <div style="background: #FDF3E3; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">&#128221; ADD A WEEKLY ENTRY TO YOUR MUSIC JOURNAL</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.65;">Open your <strong>Music Journal organizer</strong> and add a new Weekly Entry for this review week. For <em>What I learned</em>, list the five parameters from memory. For <em>A new word</em>, pick one Quarter 1 term you want to remember, like contour, unison, legato, or staccato, and write what it means in your own words.</div>
+    </div>
+
+    <!-- What you'll do next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Quarter 1 Quiz</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Eight questions on everything you reviewed here. You get three tries, and your highest score counts.</div></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Quarter 1 Reflection and Self-Assessment</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A few questions about how Quarter 1 went and what you want to work on next. There is no new assignment this week.</div></div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; GREAT FIRST QUARTER</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">You learned the five parameters and a whole set of new music words this quarter. That is the foundation everything else builds on. Be proud of your work, take the quiz when you feel ready, and get set for Quarter 2.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; MUSIC INTERMEDIATE III &middot; Quarter 1 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Module 9 &middot; Quarter 1 Review</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME ===== -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

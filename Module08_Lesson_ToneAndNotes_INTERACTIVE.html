@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Intermediate III: Lesson 8 Tone and Notes</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS — MUSIC in-lesson palette: green + purple ===== */
+    .optima-widget { background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 12px; color: #5A3E8C; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 18px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 16px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D6C8EE; border-radius: 8px; padding: 9px 16px; font-size: 15px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F1ECF9; border-color: #6B4E9E; }
+    .widget-options button.selected { background: #6B4E9E; color: #FFFFFF; border-color: #6B4E9E; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #2E9E6B; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #6B4E9E; color: #6B4E9E; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #F1ECF9; }
+
+    /* ===== Video embed (responsive 16:9) ===== */
+    .mi-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 12px 0 4px 0; border: 2px solid #6B4E9E; }
+    .mi-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .mi-video-credit { font-size: 12px; color: #888; font-style: italic; margin: 0 0 14px 2px; }
+
+    /* ===== Dynamics scale visual ===== */
+    .mi-dyn { display: flex; align-items: stretch; margin: 16px 0 4px 0; border-radius: 8px; overflow: hidden; border: 1px solid #D6C8EE; }
+    .mi-dyn-step { flex: 1; text-align: center; padding: 14px 4px; }
+    .mi-dyn-sym { display: block; font-weight: bold; line-height: 1.1; }
+    .mi-dyn-word { display: block; font-size: 11px; margin-top: 4px; }
+    .mi-dyn-cap { display: flex; justify-content: space-between; font-size: 13px; color: #5A3E8C; margin: 0 2px 14px 2px; }
+
+    /* ===== Articulation pair ===== */
+    .mi-art-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+    .mi-art { flex: 1 1 220px; min-width: 220px; background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 4px solid #2E9E6B; border-radius: 10px; padding: 14px 16px; }
+    .mi-art-name { font-size: 16px; color: #0E1C42; margin-bottom: 8px; }
+    .mi-art-art { display: flex; align-items: center; gap: 8px; height: 30px; }
+    .mi-art-dot { width: 14px; height: 14px; border-radius: 50%; background: #6B4E9E; }
+    .mi-art-line { height: 5px; background: #6B4E9E; border-radius: 3px; flex: 1; }
+
+    /* ===== Musical alphabet circles (Module 8 core visual) ===== */
+    .mi-alpha { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 16px 0 4px 0; }
+    .mi-alpha-circle { width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: bold; color: #FFFFFF; box-shadow: 0 2px 5px rgba(0,0,0,0.12); }
+    .mi-alpha-arrow { font-size: 26px; color: #6B4E9E; }
+    .mi-alpha-cap { text-align: center; font-size: 13px; color: #5A3E8C; margin: 0 2px 14px 2px; }
+
+    /* ===== Three-definitions card grid (Module 8 core visual) ===== */
+    .mi-defs { display: flex; flex-wrap: wrap; gap: 14px; margin: 16px 0 6px 0; }
+    .mi-def { flex: 1 1 240px; min-width: 240px; background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 5px solid #2E9E6B; border-radius: 10px; padding: 16px 18px; }
+    .mi-def-num { width: 34px; height: 34px; border-radius: 50%; background: #6B4E9E; color: #FFFFFF; font-size: 17px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .mi-def-title { font-size: 17px; color: #0E1C42; margin-bottom: 6px; }
+    .mi-def-text { font-size: 15px; color: #1a2340; line-height: 1.55; }
+
+    /* ===== C-Major scale strip (Module 8 visual) ===== */
+    .mi-scale { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px 0; }
+    .mi-scale-note { flex: 1 1 70px; min-width: 60px; text-align: center; background: #F1ECF9; border: 1px solid #D6C8EE; border-bottom: 4px solid #6B4E9E; border-radius: 8px; padding: 12px 4px; }
+    .mi-scale-letter { display: block; font-size: 24px; font-weight: bold; color: #4A2F7A; line-height: 1.1; }
+    .mi-scale-step { display: block; font-size: 11px; color: #5A3E8C; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">MUSIC INTERMEDIATE III</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 8</div>
+        <div style="font-size: 12px; color: #666;">Tone and Notes</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lessons 8.1 to 8.2</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Tone and Notes</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">About how long</div>
+        <div style="font-size: 16px; color: #0e1c42;">about 40 min</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+    <!-- Title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lessons 8.1 to 8.2</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Tone and Notes</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <!-- CORE VISUAL: musical alphabet circles (lead with it) -->
+    <div style="background: #FFFFFF; border-top: 3px solid #6B4E9E; border: 1px solid #D6C8EE; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #5A3E8C; margin-bottom: 6px;">&#127925; THE MUSICAL ALPHABET</div>
+        <div style="font-size: 18px; color: #0e1c42; line-height: 1.6; margin-bottom: 6px;">Music uses only <strong>seven</strong> letters for its notes. After G, it starts over at A again.</div>
+        <div class="mi-alpha">
+            <div class="mi-alpha-circle" style="background:#2E9E6B;">A</div>
+            <div class="mi-alpha-circle" style="background:#349E78;">B</div>
+            <div class="mi-alpha-circle" style="background:#3A8E86;">C</div>
+            <div class="mi-alpha-circle" style="background:#5A6FAE;">D</div>
+            <div class="mi-alpha-circle" style="background:#6B4E9E;">E</div>
+            <div class="mi-alpha-circle" style="background:#7A45A0;">F</div>
+            <div class="mi-alpha-circle" style="background:#8A3D9E;">G</div>
+            <span class="mi-alpha-arrow">&#8594;</span>
+            <div class="mi-alpha-circle" style="background:#2E9E6B; opacity:0.55;">A</div>
+        </div>
+        <div class="mi-alpha-cap">A B C D E F G, and then it repeats again from A.</div>
+    </div>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">What do musicians mean when they say the word "tone"?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.7;">The word <strong>tone</strong> has three meanings in music. This week you learn all three, then say the musical alphabet from A to G and name the notes of the <strong>C-Major scale</strong>.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> name the three meanings of the word tone in music.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> say the musical alphabet from A to G.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> name the notes of the C-Major scale.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Headphones or speakers</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your Music Journal organizer</div></div>
+    </div>
+
+    <!-- PART 1: check-in -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9889; PART 1 &middot; LET'S BEGIN</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">Think of a flute and a trumpet playing the exact same note. Why do they still sound different? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Good thinking. Each instrument has its own special sound, called its tone color. That is one of the three meanings of tone you will learn today.">&#127925; They have different sounds</button>
+                <button data-response="You are noticing tone color. Even on the same note, a flute is bright and airy while a trumpet is bold and brassy.">&#127930; One is soft, one is bold</button>
+                <button data-response="Great curiosity. The reason has a name: tone, meaning the special color of an instrument. Keep reading to find all three meanings.">&#129488; I am not sure yet</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- PART 2: three meanings of tone + video -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127932; PART 2 &middot; THE THREE MEANINGS OF TONE</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">The word <strong>tone</strong> is used three different ways in music. Here are all three:</p>
+
+        <!-- VISUAL: 3 definitions card grid -->
+        <div class="mi-defs">
+            <div class="mi-def">
+                <div class="mi-def-num">1</div>
+                <div class="mi-def-title">A musical sound</div>
+                <div class="mi-def-text">A tone is a musical sound with a clear, steady pitch. We also call this a <strong>note</strong>.</div>
+            </div>
+            <div class="mi-def">
+                <div class="mi-def-num">2</div>
+                <div class="mi-def-title">Tone color</div>
+                <div class="mi-def-text">A tone is the special sound, or color, of an instrument or voice. It is why a flute and a trumpet differ on the same note. Musicians call this <strong>timbre</strong>.</div>
+            </div>
+            <div class="mi-def">
+                <div class="mi-def-num">3</div>
+                <div class="mi-def-title">A whole tone</div>
+                <div class="mi-def-text">A tone is the distance of a <strong>whole step</strong> between two notes. This kind is also called a "whole tone."</div>
+            </div>
+        </div>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 12px 0 0 0;">Watch this video on the history of the musical notes and their names.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/BBbhfRfQIMM" title="The history of musical notes and their names" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=BBbhfRfQIMM" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+    </div>
+
+    <!-- PART 3: musical alphabet + C-Major scale + try it -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128272; PART 3 &middot; THE ALPHABET AND THE C-MAJOR SCALE</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">You already met the seven letters at the top of this lesson: <strong>A B C D E F G</strong>. When you start on C and step up the white keys until you reach C again, you play the <strong>C-Major scale</strong>.</p>
+
+        <!-- VISUAL: C-Major scale strip -->
+        <div class="mi-scale">
+            <div class="mi-scale-note"><span class="mi-scale-letter">C</span><span class="mi-scale-step">start</span></div>
+            <div class="mi-scale-note"><span class="mi-scale-letter">D</span><span class="mi-scale-step">2nd</span></div>
+            <div class="mi-scale-note"><span class="mi-scale-letter">E</span><span class="mi-scale-step">3rd</span></div>
+            <div class="mi-scale-note"><span class="mi-scale-letter">F</span><span class="mi-scale-step">4th</span></div>
+            <div class="mi-scale-note"><span class="mi-scale-letter">G</span><span class="mi-scale-step">5th</span></div>
+            <div class="mi-scale-note"><span class="mi-scale-letter">A</span><span class="mi-scale-step">6th</span></div>
+            <div class="mi-scale-note"><span class="mi-scale-letter">B</span><span class="mi-scale-step">7th</span></div>
+            <div class="mi-scale-note"><span class="mi-scale-letter">C</span><span class="mi-scale-step">home again</span></div>
+        </div>
+        <div class="mi-dyn-cap"><span>lower &#8592;</span><span>&#8594; higher</span></div>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 10px 0 0 0;">The notes of the C-Major scale are <strong>C D E F G A B C</strong>. The first C and the last C have the same letter name, but the last one sounds higher.</p>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; TONE AND NOTES CHECK</div>
+            <div class="widget-question">Pick the best answer for each one.</div>
+
+            <div class="widget-row" data-correct="1" data-fb="Yes. A tone can mean a musical sound with a clear, steady pitch, which is a note." data-hint="Think of the very first meaning of tone.">
+                <div class="widget-row-prompt">1. One meaning of tone is...</div>
+                <div class="widget-options">
+                    <button data-choice="0">how fast the music goes</button>
+                    <button data-choice="1">a musical sound with a clear, steady pitch</button>
+                    <button data-choice="2">the words of a song</button>
+                    <button data-choice="3">how loud the music is</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="0" data-fb="Right. The special sound or color of an instrument is its tone color, also called timbre." data-hint="It is the reason a flute and a trumpet differ on the same note.">
+                <div class="widget-row-prompt">2. The special sound or color of an instrument is called its...</div>
+                <div class="widget-options">
+                    <button data-choice="0">tone color</button>
+                    <button data-choice="1">tempo</button>
+                    <button data-choice="2">rhythm</button>
+                    <button data-choice="3">volume</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="3" data-fb="Correct. The musical alphabet uses seven letters: A B C D E F G." data-hint="Count the letters in the circles at the top of the lesson.">
+                <div class="widget-row-prompt">3. How many letters does the musical alphabet use?</div>
+                <div class="widget-options">
+                    <button data-choice="0">five</button>
+                    <button data-choice="1">twelve</button>
+                    <button data-choice="2">eight</button>
+                    <button data-choice="3">seven</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="2" data-fb="Yes. The C-Major scale is C D E F G A B C." data-hint="It starts and ends on the same letter.">
+                <div class="widget-row-prompt">4. The notes of the C-Major scale are...</div>
+                <div class="widget-options">
+                    <button data-choice="0">A B C D E F G A</button>
+                    <button data-choice="1">C D E F G only</button>
+                    <button data-choice="2">C D E F G A B C</button>
+                    <button data-choice="3">G A B C D E F G</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Need Help (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#129303; NEED HELP?</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Having trouble keeping the three meanings of tone apart? Try this: a tone is a sound, a tone is a color, and a tone is a step. Say the alphabet out loud, A to G, then start over at A. Still unsure? Message your facilitator in your Canvas Inbox.</div>
+        </div>
+
+        <!-- Go Further (purple) -->
+        <details style="background: #FFFFFF; border: 1px solid #D6C8EE; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 17px; color: #0E1C42; cursor: pointer; list-style: none;">
+                <span style="color: #6B4E9E;">&#9654;</span>&nbsp; Go Further: hear the same note, two ways
+            </summary>
+            <div style="font-size: 17px; color: #1a2340; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFE8F8;">
+                Find two recordings of the very same note played by different instruments, such as a flute and a trumpet. Listen closely. The pitch is the same, but the tone color is different. That difference is the second meaning of tone in action.
+            </div>
+        </details>
+    </div>
+
+    <!-- Music Journal tie-in -->
+    <div style="background: #FDF3E3; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">&#128221; ADD A WEEKLY ENTRY TO YOUR MUSIC JOURNAL</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.65;">Open your <strong>Music Journal organizer</strong> and add a new Weekly Entry to your Music Journal organizer for this week. For <em>A new word</em>, write the word tone and one of its three meanings. For <em>Music I listened to</em>, name a piece and the instrument whose tone color you noticed.</div>
+    </div>
+
+    <!-- What you'll do next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 8 Quick Check</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short quiz on tone, the musical alphabet, and the C-Major scale. You get more than one try.</div></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 8 Assignment: Tone and Notes</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">State the three meanings of tone in your own words and write the notes. Your facilitator will read it and give feedback.</div></div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; THINK LIKE A MUSICIAN</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">You can now name the three meanings of tone, say the musical alphabet from A to G, and name the notes of the C-Major scale. These note names are the building blocks you will use for the rest of the year. Keep listening for the different tone colors in the music around you.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; MUSIC INTERMEDIATE III &middot; Quarter 1 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lessons 8.1 to 8.2 &middot; Tone and Notes</div>
+    <div style="font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5;">This lesson links to third-party videos used for educational purposes. They remain the property of their creators. Please do not download or redistribute them.</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME ===== -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

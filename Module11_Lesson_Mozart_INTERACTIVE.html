@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Music Intermediate III: Lesson 11.1 to 11.4 Mozart and Quarter Notes</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* ===== WIDGET CSS — MUSIC in-lesson palette: green + purple ===== */
+    .optima-widget { background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-left: 5px solid #6B4E9E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 12px; color: #5A3E8C; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 18px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 16px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D6C8EE; border-radius: 8px; padding: 9px 16px; font-size: 15px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F1ECF9; border-color: #6B4E9E; }
+    .widget-options button.selected { background: #6B4E9E; color: #FFFFFF; border-color: #6B4E9E; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #2E9E6B; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #6B4E9E; color: #6B4E9E; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #F1ECF9; }
+
+    /* ===== Video embed (responsive 16:9) ===== */
+    .mi-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 12px 0 4px 0; border: 2px solid #6B4E9E; }
+    .mi-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .mi-video-credit { font-size: 12px; color: #888; font-style: italic; margin: 0 0 14px 2px; }
+
+    /* ===== Harmony vs melody visual (reused token block) ===== */
+    .mi-hv-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+    .mi-hv { flex: 1 1 240px; min-width: 240px; background: #FFFFFF; border: 1px solid #D6C8EE; border-radius: 10px; padding: 14px 16px; }
+    .mi-hv-title { font-size: 16px; color: #0E1C42; margin-bottom: 10px; text-align: center; }
+    .mi-hv-cap { text-align: center; font-size: 13px; margin-top: 6px; }
+    .mi-dot { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ===== HEADER ===== -->
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">MUSIC INTERMEDIATE III</div>
+</div>
+
+<!-- ===== METADATA STRIP ===== -->
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 11</div>
+        <div style="font-size: 12px; color: #666;">Mozart and Quarter Notes</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lessons 11.1 to 11.4</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Mozart and Quarter Notes</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">About how long</div>
+        <div style="font-size: 16px; color: #0e1c42;">about 40 min</div>
+    </div>
+</div>
+
+<!-- ===== BODY WRAPPER ===== -->
+<div style="padding: 24px 34px;">
+
+    <!-- Title strip -->
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lessons 11.1 to 11.4</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Mozart and Quarter Notes</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <!-- CORE VISUAL: lead with it — Mozart fact card + quarter-note rhythm row -->
+    <div style="background: linear-gradient(135deg, #F1ECF9 0%, #E6F6EE 100%); border: 1px solid #D6C8EE; border-radius: 12px; padding: 22px 24px; margin-bottom: 22px;">
+
+        <!-- Mozart at a glance fact card -->
+        <div style="background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 5px solid #6B4E9E; border-radius: 10px; padding: 18px 22px; margin-bottom: 18px;">
+            <div style="font-size: 12px; color: #5A3E8C; letter-spacing: 0.4px; margin-bottom: 14px;">&#127925; MOZART AT A GLANCE</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                <div style="flex: 1 1 200px; min-width: 200px; background: #F1ECF9; border-radius: 8px; padding: 12px 14px;">
+                    <div style="font-size: 12px; color: #6B4E9E; margin-bottom: 4px;">WHO</div>
+                    <div style="font-size: 17px; color: #0E1C42; line-height: 1.5;">Wolfgang Amadeus Mozart, an Austrian composer</div>
+                </div>
+                <div style="flex: 1 1 200px; min-width: 200px; background: #F1ECF9; border-radius: 8px; padding: 12px 14px;">
+                    <div style="font-size: 12px; color: #6B4E9E; margin-bottom: 4px;">WHEN</div>
+                    <div style="font-size: 17px; color: #0E1C42; line-height: 1.5;">1756 to 1791 A.D.</div>
+                </div>
+                <div style="flex: 1 1 200px; min-width: 200px; background: #E6F6EE; border-radius: 8px; padding: 12px 14px;">
+                    <div style="font-size: 12px; color: #1B6B47; margin-bottom: 4px;">ERA</div>
+                    <div style="font-size: 17px; color: #0E1C42; line-height: 1.5;">The Classical period</div>
+                </div>
+                <div style="flex: 1 1 200px; min-width: 200px; background: #E6F6EE; border-radius: 8px; padding: 12px 14px;">
+                    <div style="font-size: 12px; color: #1B6B47; margin-bottom: 4px;">KNOWN FOR</div>
+                    <div style="font-size: 17px; color: #0E1C42; line-height: 1.5;">A child prodigy who composed a huge amount of music</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quarter-note rhythm row: four quarter notes in 4/4 -->
+        <div style="background: #FFFFFF; border: 1px solid #D6C8EE; border-top: 5px solid #2E9E6B; border-radius: 10px; padding: 18px 22px;">
+            <div style="font-size: 12px; color: #1B6B47; letter-spacing: 0.4px; margin-bottom: 14px;">&#127911; FOUR QUARTER NOTES IN 4/4 (EACH LASTS ONE BEAT)</div>
+            <div style="display: flex; align-items: flex-end; gap: 26px; padding: 6px 4px 0 4px; border-bottom: 3px solid #0E1C42;">
+                <!-- 4/4 time signature, drawn with CSS/letters -->
+                <div style="display: flex; flex-direction: column; align-items: center; line-height: 1; margin-right: 4px; color: #0E1C42;">
+                    <div style="font-size: 26px;">4</div>
+                    <div style="font-size: 26px;">4</div>
+                </div>
+                <!-- four quarter notes: filled head + stem -->
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <div style="display: flex; align-items: flex-end; height: 64px;"><span style="width: 22px; height: 16px; background: #2E9E6B; border-radius: 50%; transform: rotate(-20deg); position: relative;"><span style="position: absolute; right: 1px; bottom: 6px; width: 3px; height: 52px; background: #2E9E6B;"></span></span></div>
+                    <div style="font-size: 14px; color: #1B6B47; margin-top: 6px;">1</div>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <div style="display: flex; align-items: flex-end; height: 64px;"><span style="width: 22px; height: 16px; background: #2E9E6B; border-radius: 50%; transform: rotate(-20deg); position: relative;"><span style="position: absolute; right: 1px; bottom: 6px; width: 3px; height: 52px; background: #2E9E6B;"></span></span></div>
+                    <div style="font-size: 14px; color: #1B6B47; margin-top: 6px;">2</div>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <div style="display: flex; align-items: flex-end; height: 64px;"><span style="width: 22px; height: 16px; background: #2E9E6B; border-radius: 50%; transform: rotate(-20deg); position: relative;"><span style="position: absolute; right: 1px; bottom: 6px; width: 3px; height: 52px; background: #2E9E6B;"></span></span></div>
+                    <div style="font-size: 14px; color: #1B6B47; margin-top: 6px;">3</div>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <div style="display: flex; align-items: flex-end; height: 64px;"><span style="width: 22px; height: 16px; background: #2E9E6B; border-radius: 50%; transform: rotate(-20deg); position: relative;"><span style="position: absolute; right: 1px; bottom: 6px; width: 3px; height: 52px; background: #2E9E6B;"></span></span></div>
+                    <div style="font-size: 14px; color: #1B6B47; margin-top: 6px;">4</div>
+                </div>
+            </div>
+            <div style="font-size: 14px; color: #1B6B47; text-align: center; margin-top: 10px;">Count: 1, 2, 3, 4. One steady beat per note.</div>
+        </div>
+
+    </div>
+
+    <!-- Today's Focus -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Who was Mozart, and how long does a quarter note last?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.7;">This week you meet one of the most famous composers in history, <strong>Wolfgang Amadeus Mozart</strong>, and you review reading and performing <strong>quarter notes</strong> on the treble clef. A quarter note lasts one beat, the basic pulse you already know how to keep.</div>
+    </div>
+
+    <!-- Objectives -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> describe who Mozart was and the era he lived in.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> explain how long a quarter note lasts.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;"><strong>I can</strong> perform a steady quarter-note pattern.</div>
+        </div>
+    </div>
+
+    <!-- Materials -->
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Headphones or speakers</div></div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span><div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Your Music Journal organizer, and your hands or an instrument for keeping a beat</div></div>
+    </div>
+
+    <!-- PART 1: check-in -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#9889; PART 1 &middot; LET'S BEGIN</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">Have you heard the name Mozart before this week? (There is no wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Great. By the end of this lesson you will be able to say who he was and when he lived.">&#127925; Yes, I have heard of him</button>
+                <button data-response="That is fine. You will soon be able to describe who Mozart was and the era he lived in.">&#129300; The name sounds familiar</button>
+                <button data-response="No problem. By the end of this lesson you will know who Mozart was and how his music sounds.">&#128071; Not yet</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- PART 2: who was Mozart? (NO VIDEO per spec for 11.02) -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127925; PART 2 &middot; WHO WAS MOZART?</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 10px 0;"><strong>Wolfgang Amadeus Mozart</strong> was an Austrian composer who lived from 1756 to 1791 A.D. He wrote music during the <strong>Classical period</strong>, a time when music was known for clear, balanced, graceful melodies.</p>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">Mozart was a famous <strong>child prodigy</strong>, which means he showed amazing musical skill at a very young age. He was performing and composing as a small child, and over his short life he composed a huge amount of music, including symphonies, operas, and pieces for piano.</p>
+
+        <!-- Era timeline visual -->
+        <div class="mi-hv-row">
+            <div class="mi-hv" style="border-top: 4px solid #6B4E9E;">
+                <div class="mi-hv-title"><strong>Mozart's life</strong></div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 60px;">
+                    <span style="font-size: 17px; color: #6B4E9E;">1756</span>
+                    <span style="flex: 1; height: 4px; background: #6B4E9E; border-radius: 2px; min-width: 40px;"></span>
+                    <span style="font-size: 17px; color: #6B4E9E;">1791</span>
+                </div>
+                <div class="mi-hv-cap" style="color:#6B4E9E;">35 years, packed with music</div>
+            </div>
+            <div class="mi-hv" style="border-top: 4px solid #2E9E6B;">
+                <div class="mi-hv-title"><strong>His era</strong></div>
+                <div style="display: flex; align-items: center; justify-content: center; height: 60px;">
+                    <span style="background: #E6F6EE; color: #1B6B47; font-size: 18px; border-radius: 8px; padding: 10px 18px;">The Classical period</span>
+                </div>
+                <div class="mi-hv-cap" style="color:#1B6B47;">clear, balanced melodies</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PART 3: quarter notes review + video + try it -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127911; PART 3 &middot; QUARTER NOTES ON THE TREBLE CLEF</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">A <strong>quarter note</strong> is a filled-in note head with a stem, and it lasts <strong>one beat</strong>. In 4/4 time there are four beats in each measure, so four quarter notes fill one measure. When you read them on the treble clef, you give each note one steady count: 1, 2, 3, 4.</p>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0 0 6px 0;">Now listen to some of Mozart's music. As you listen, try to feel the steady beat underneath.</p>
+        <div class="mi-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/tGSDVrnjDqI" title="Mozart" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="margin: 4px 0 2px 0;"><a href="https://www.youtube.com/watch?v=tGSDVrnjDqI" target="_blank" rel="noopener" style="font-size: 14px; color: #6B4E9E; text-decoration: none; border: 1px solid #6B4E9E; border-radius: 6px; padding: 5px 12px; display: inline-block;">&#9654; Watch on YouTube (opens in a new tab)</a></p>
+        <p class="mi-video-credit">Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 10px 0 0 0;">Try clapping along: clap once on each beat, 1, 2, 3, 4, steady and even. That is a quarter-note pattern. Now check what you have learned.</p>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; MOZART AND QUARTER NOTES CHECK</div>
+            <div class="widget-question">Pick the best answer for each one.</div>
+
+            <div class="widget-row" data-correct="1" data-fb="Yes. Mozart was an Austrian composer of the Classical period." data-hint="Think about which country and which era the lesson named.">
+                <div class="widget-row-prompt">1. Who was Mozart?</div>
+                <div class="widget-options">
+                    <button data-choice="0">A modern pop singer</button>
+                    <button data-choice="1">An Austrian composer of the Classical period</button>
+                    <button data-choice="2">A jazz drummer from the 1900s</button>
+                    <button data-choice="3">A famous painter</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="3" data-fb="Right. A quarter note lasts one beat." data-hint="Think about how many beats one quarter note gets.">
+                <div class="widget-row-prompt">2. How long does a quarter note last?</div>
+                <div class="widget-options">
+                    <button data-choice="0">Four beats</button>
+                    <button data-choice="1">Half a beat</button>
+                    <button data-choice="2">Two beats</button>
+                    <button data-choice="3">One beat</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="0" data-fb="Correct. Mozart composed during the Classical period." data-hint="The lesson named one specific musical era.">
+                <div class="widget-row-prompt">3. In which musical era did Mozart compose?</div>
+                <div class="widget-options">
+                    <button data-choice="0">The Classical period</button>
+                    <button data-choice="1">The Jazz Age</button>
+                    <button data-choice="2">The 21st century</button>
+                    <button data-choice="3">The Rock era</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="2" data-fb="Yes. In 4/4 time, four quarter notes fill one measure." data-hint="Each quarter note is one beat, and 4/4 has four beats.">
+                <div class="widget-row-prompt">4. How many quarter notes fill one measure of 4/4 time?</div>
+                <div class="widget-options">
+                    <button data-choice="0">Two</button>
+                    <button data-choice="1">Three</button>
+                    <button data-choice="2">Four</button>
+                    <button data-choice="3">Eight</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <!-- Need Help (green) -->
+        <div style="background: #E6F6EE; border-left: 5px solid #2E9E6B; border-top: 3px solid #57C98E; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #1B6B47; margin-bottom: 8px;">&#129303; NEED HELP?</div>
+            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Trouble keeping quarter notes steady? Say the numbers out loud, 1, 2, 3, 4, and clap once on each number. Keep the gaps between claps the same size. Go slowly first, then speed up. Still stuck? Message your facilitator in your Canvas Inbox.</div>
+        </div>
+
+        <!-- Go Further (purple) -->
+        <details style="background: #FFFFFF; border: 1px solid #D6C8EE; border-left: 4px solid #6B4E9E; border-radius: 6px; padding: 12px 18px; margin: 14px 0;">
+            <summary style="font-size: 17px; color: #0E1C42; cursor: pointer; list-style: none;">
+                <span style="color: #6B4E9E;">&#9654;</span>&nbsp; Go Further: keep two measures going
+            </summary>
+            <div style="font-size: 17px; color: #1a2340; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFE8F8;">
+                Once four steady quarter notes feel easy, try two measures in a row without stopping: 1, 2, 3, 4, 1, 2, 3, 4. Keep the same speed the whole way through. This is exactly what you will perform in this week's assignment.
+            </div>
+        </details>
+    </div>
+
+    <!-- Music Journal tie-in -->
+    <div style="background: #FDF3E3; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 10px;">&#128221; ADD A WEEKLY ENTRY TO YOUR MUSIC JOURNAL</div>
+        <div style="font-size: 17px; color: #1a2340; line-height: 1.65;">Open your <strong>Music Journal organizer</strong> and add a new Weekly Entry. For <em>What I learned</em>, write one fact about Mozart. For <em>A new word</em>, write what a quarter note is and how long it lasts.</div>
+    </div>
+
+    <!-- What you'll do next -->
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 11 Quick Check</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short quiz about Mozart and quarter notes. You get more than one try.</div></div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Module 11 Assignment: Mozart and Quarter Notes</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Perform steady quarter notes and share one Mozart fact. Your facilitator will listen and give feedback.</div></div>
+        </div>
+    </div>
+
+    <!-- Wrap-up -->
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; STEADY AND STRONG</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.7; margin: 0;">You now know who Mozart was, the era he lived in, and how long a quarter note lasts. Keep your quarter notes steady and even, and listen for that same steady beat under the music you hear this week.</p>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; MUSIC INTERMEDIATE III &middot; Quarter 2 &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lessons 11.1 to 11.4 &middot; Mozart and Quarter Notes</div>
+    <div style="font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5;">This lesson links to third-party videos used for educational purposes. They remain the property of their creators. Please do not download or redistribute them.</div>
+</div>
+
+</div>
+
+<!-- ===== WIDGET RUNTIME ===== -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
